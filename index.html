@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiqiher — Media Pembelajaran Fiqih Darah Wanita (Madzhab Syafi'i)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Nunito, Plus Jakarta Sans, & Scheherazade New / Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Nunito"', 'sans-serif'],
+            arabic: ['"Scheherazade New"', '"Amiri"', 'serif'],
+          },
+          colors: {
+            blush: {
+              50: '#FFF8FA',
+              100: '#FFF0F5',
+              200: '#FFE0EB',
+              300: '#FFC2D6',
+              400: '#FF94B8',
+              500: '#F45B8C',
+              600: '#E13970',
+              700: '#BE2557',
+              800: '#9D214B',
+              900: '#831F42',
+            },
+            cream: {
+              50: '#FFFDFB',
+              100: '#FFF9F4',
+              200: '#FCEEE3',
+              300: '#F6DEC9',
+            },
+            peach: {
+              100: '#FFF3EC',
+              200: '#FFE2D1',
+              400: '#FF9E6D',
+              500: '#F57C42',
+              600: '#D95D24',
+            },
+            mint: {
+              100: '#ECFDF5',
+              200: '#D1FAE5',
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFF8FA;
+      color: #3B232C;
+      overflow-x: hidden;
+    }
+
+    .arabic-text {
+      font-family: 'Scheherazade New', 'Amiri', serif;
+      line-height: 2.2;
+      direction: rtl;
+    }
+
+    /* Tombol 3D Tactile ala Duolingo */
+    .btn-3d-pink {
+      background-color: #F45B8C;
+      border-bottom: 4px solid #BE2557;
+      transition: all 0.1s ease;
+    }
+    .btn-3d-pink:hover:not(:disabled) {
+      background-color: #FA6997;
+    }
+    .btn-3d-pink:active:not(:disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 1px;
+    }
+
+    .btn-3d-peach {
+      background-color: #F57C42;
+      border-bottom: 4px solid #C24D17;
+      transition: all 0.1s ease;
+    }
+    .btn-3d-peach:active:not(:disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 1px;
+    }
+
+    .btn-3d-mint {
+      background-color: #10B981;
+      border-bottom: 4px solid #047857;
+      transition: all 0.1s ease;
+    }
+    .btn-3d-mint:active:not(:disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 1px;
+    }
+
+    .btn-3d-white {
+      background-color: #FFFFFF;
+      border: 2px solid #FFE0EB;
+      border-bottom: 4px solid #FFC2D6;
+      transition: all 0.1s ease;
+    }
+    .btn-3d-white:hover:not(:disabled) {
+      background-color: #FFF0F5;
+    }
+    .btn-3d-white:active:not(:disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    /* Node Lingkaran 3D di Learning Path */
+    .path-node-pink {
+      background: linear-gradient(180deg, #FF75A0 0%, #F45B8C 100%);
+      box-shadow: 0 6px 0 #BE2557, 0 10px 20px rgba(244, 91, 140, 0.3);
+    }
+    .path-node-pink:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #BE2557;
+    }
+
+    .path-node-peach {
+      background: linear-gradient(180deg, #FF9E6D 0%, #F57C42 100%);
+      box-shadow: 0 6px 0 #C24D17, 0 10px 20px rgba(245, 124, 66, 0.3);
+    }
+    .path-node-peach:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #C24D17;
+    }
+
+    .path-node-mint {
+      background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+      box-shadow: 0 6px 0 #047857, 0 10px 20px rgba(16, 185, 129, 0.3);
+    }
+    .path-node-mint:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #047857;
+    }
+
+    .path-node-locked {
+      background: #E5E7EB;
+      box-shadow: 0 6px 0 #9CA3AF;
+      color: #9CA3AF;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .pop-in {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Duolingo Interactive Arabic Word/Phrase Tiles */
+    .pasal-token {
+      border-bottom: 2px dashed #FF94B8;
+      padding: 2px 7px;
+      margin: 3px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-block;
+      transition: all 0.15s ease;
+    }
+    .pasal-token:hover {
+      background-color: #FFE0EB;
+      border-bottom-color: #F45B8C;
+      transform: translateY(-1px);
+    }
+    .pasal-token-active {
+      background-color: #F45B8C !important;
+      color: #FFFFFF !important;
+      border-bottom: 3px solid #BE2557 !important;
+      box-shadow: 0 3px 8px rgba(244, 91, 140, 0.3);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row pb-24 md:pb-0">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- DESKTOP SIDE RAIL NAVIGATION                                          -->
+  <!-- ===================================================================== -->
+  <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 bg-white border-r-2 border-blush-200 sticky top-0 h-screen p-5 justify-between shrink-0 z-30">
+    <div>
+      <!-- Brand Logo + Maskot Mini -->
+      <div class="flex items-center gap-3 pb-6 mb-6 border-b-2 border-blush-100">
+        <div class="w-12 h-12 rounded-2xl bg-blush-100 border-2 border-blush-300 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+          <svg viewBox="0 0 80 80" class="w-11 h-11" aria-label="Maskot Fiqiher">
+            <circle cx="40" cy="40" r="38" fill="#FFE0EB"/>
+            <path d="M18 46 C18 22, 62 22, 62 46 L66 72 L14 72 Z" fill="#F45B8C"/>
+            <path d="M22 44 C22 25, 58 25, 58 44 C58 55, 50 62, 40 62 C30 62, 22 55, 22 44 Z" fill="#FFE7D6"/>
+            <path d="M23 36 Q40 28 57 36 Q52 24 40 24 Q28 24 23 36 Z" fill="#BE2557"/>
+            <circle cx="33" cy="43" r="2.6" fill="#3B232C"/>
+            <circle cx="47" cy="43" r="2.6" fill="#3B232C"/>
+            <circle cx="33.8" cy="42.2" r="0.9" fill="#FFF"/>
+            <circle cx="47.8" cy="42.2" r="0.9" fill="#FFF"/>
+            <ellipse cx="29" cy="48" rx="3.5" ry="2" fill="#FF94B8" opacity="0.65"/>
+            <ellipse cx="51" cy="48" rx="3.5" ry="2" fill="#FF94B8" opacity="0.65"/>
+            <path d="M36 50 Q40 54 44 50" stroke="#BE2557" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-black text-2xl text-blush-600 tracking-tight leading-none">Fiqiher</h1>
+          <span class="text-[11px] font-bold text-blush-400 tracking-wide">Syafi'i: Safinah & Fathul Qarib</span>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="space-y-2.5">
+        <button onclick="switchTab('peta')" id="desk-nav-peta" class="desk-nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl font-display font-extrabold text-sm transition bg-blush-100 text-blush-700 border-2 border-blush-300">
+          <span class="w-8 h-8 rounded-xl bg-blush-500 text-white flex items-center justify-center shadow-sm">
+            <i class="fa-solid fa-map-location-dot"></i>
+          </span>
+          <span>Peta Belajar</span>
+        </button>
+
+        <button onclick="switchTab('kitab')" id="desk-nav-kitab" class="desk-nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl font-display font-extrabold text-sm transition text-gray-600 hover:bg-blush-50 border-2 border-transparent">
+          <span class="w-8 h-8 rounded-xl bg-peach-100 text-peach-600 flex items-center justify-center">
+            <i class="fa-solid fa-book-quran"></i>
+          </span>
+          <span>Kitab & Dalil</span>
+        </button>
+
+        <button onclick="switchTab('siklus')" id="desk-nav-siklus" class="desk-nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl font-display font-extrabold text-sm transition text-gray-600 hover:bg-blush-50 border-2 border-transparent">
+          <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+            <i class="fa-solid fa-calendar-days"></i>
+          </span>
+          <span>Cek Siklus</span>
+        </button>
+
+        <button onclick="switchTab('kuis')" id="desk-nav-kuis" class="desk-nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl font-display font-extrabold text-sm transition text-gray-600 hover:bg-blush-50 border-2 border-transparent">
+          <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+            <i class="fa-solid fa-trophy"></i>
+          </span>
+          <span>Kuis & Lencana</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Info Media Pembelajaran PAI -->
+    <div class="bg-gradient-to-br from-blush-50 to-cream-100 rounded-2xl p-4 border-2 border-blush-200">
+      <div class="flex items-center gap-2 text-blush-700 font-display font-extrabold text-xs mb-1">
+        <i class="fa-solid fa-graduation-cap text-blush-500"></i>
+        <span>Media Pembelajaran PAI</span>
+      </div>
+      <p class="text-[11px] text-gray-600 leading-relaxed">
+        Fiqih Haid, Nifas & Istihadhah Madzhab Syafi'i merujuk pada <strong>Safinatun Najah</strong> & <strong>Fathul Qarib</strong>.
+      </p>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WRAPPER                                                          -->
+  <!-- ===================================================================== -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- STICKY TOP GAMIFICATION BAR -->
+    <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b-2 border-blush-200 px-4 py-3 sm:px-6">
+      <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+
+        <!-- Logo Mobile -->
+        <div class="flex md:hidden items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-blush-500 text-white flex items-center justify-center font-display font-black text-lg shadow-sm">
+            F
+          </div>
+          <span class="font-display font-black text-lg text-blush-600">Fiqiher</span>
+        </div>
+
+        <!-- Progress Bar Tengah -->
+        <div class="hidden sm:flex flex-1 max-w-xs items-center gap-3">
+          <div class="flex-1">
+            <div class="flex justify-between text-[11px] font-display font-extrabold text-blush-700 mb-1">
+              <span id="rank-label">Level: Mubtadi'ah</span>
+              <span id="overall-percent">0%</span>
+            </div>
+            <div class="w-full h-3 bg-blush-100 rounded-full overflow-hidden p-0.5 border border-blush-200">
+              <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-blush-400 to-blush-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indikator Gamifikasi: Streak, XP, & Badge -->
+        <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+          <div class="flex items-center gap-1.5 bg-orange-50 border-2 border-orange-200 px-3 py-1.5 rounded-2xl" title="Streak Belajar Harian">
+            <i class="fa-solid fa-fire text-orange-500 text-sm sm:text-base"></i>
+            <span id="streak-count" class="font-display font-black text-xs sm:text-sm text-orange-600">1</span>
+          </div>
+
+          <button onclick="switchTab('kuis')" class="flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 px-3 py-1.5 rounded-2xl transition" title="Koleksi Lencana & Sertifikat">
+            <i class="fa-solid fa-medal text-amber-500 text-sm sm:text-base"></i>
+            <span id="badge-count-top" class="font-display font-black text-xs sm:text-sm text-amber-700">1/6</span>
+          </button>
+
+          <button onclick="openCertificateShortcut()" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-white border-b-2 border-amber-700 px-3 py-1.5 rounded-2xl transition shadow-sm" title="Mini-Sertifikat Kelulusan Digital">
+            <i class="fa-solid fa-award text-xs sm:text-sm"></i>
+            <span class="hidden sm:inline font-display font-extrabold text-xs">Sertifikat</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:px-6">
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: PETA BELAJAR + KALENDER SIKLUS INTERAKTIF DI BERANDA       -->
+      <!-- ================================================================= -->
+      <section id="tab-peta" class="tab-section pop-in space-y-8">
+
+        <!-- Banner Sambutan dengan Ilustrasi Maskot Muslimah PAI -->
+        <div class="bg-gradient-to-r from-blush-500 via-blush-400 to-rose-400 rounded-3xl p-5 sm:p-6 text-white shadow-lg border-b-4 border-blush-700 flex flex-col sm:flex-row items-center justify-between gap-4 relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full pointer-events-none"></div>
+          <div class="absolute right-24 -bottom-10 w-28 h-28 bg-white/10 rounded-full pointer-events-none"></div>
+
+          <div class="space-y-2 z-10 text-center sm:text-left">
+            <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-[11px] font-display font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+              Assalamu'alaikum, Mahasiswa PAI! ✨
+            </span>
+            <h2 class="font-display font-black text-xl sm:text-2xl leading-snug">
+              Fiqiher: Peta Fiqih Darah Wanita Madzhab Syafi'i
+            </h2>
+            <p class="text-xs sm:text-sm text-blush-50 max-w-lg leading-relaxed">
+              Pelajari <strong>Haid, Nifas, & Istihadhah</strong> berbasis <em>Safinatun Najah</em> dan <em>Fathul Qarib</em>, kumpulkan <strong>XP</strong>, dan raih <strong>Mini-Sertifikat Fiqiher</strong>!
+            </p>
+            <div class="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <button onclick="openCertificateShortcut()" class="inline-flex items-center gap-2 bg-white/95 hover:bg-white text-blush-700 font-display font-extrabold text-xs px-3.5 py-2 rounded-2xl shadow-sm transition">
+                <i class="fa-solid fa-award text-amber-500"></i>
+                <span>Lihat Mini-Sertifikat Kelulusan</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ilustrasi Maskot Mahasiswi PAI Memegang Kitab -->
+          <div class="shrink-0 z-10 animate-float">
+            <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-md" aria-label="Ilustrasi Mahasiswi PAI">
+              <circle cx="70" cy="70" r="64" fill="#FFF0F5" stroke="#FFE0EB" stroke-width="4"/>
+              <path d="M32 126 C32 98, 108 98, 108 126 Z" fill="#F45B8C"/>
+              <path d="M36 74 C36 32, 104 32, 104 74 L112 115 L28 115 Z" fill="#FF94B8"/>
+              <path d="M40 72 C40 36, 100 36, 100 72 L104 108 C88 114, 52 114, 36 108 Z" fill="#FFB3CC"/>
+              <path d="M46 68 C46 44, 94 44, 94 68 C94 84, 83 94, 70 94 C57 94, 46 84, 46 68 Z" fill="#FFE7D6"/>
+              <path d="M47 56 Q70 45 93 56 Q87 41 70 41 Q53 41 47 56 Z" fill="#BE2557"/>
+              <circle cx="60" cy="67" r="3.5" fill="#3B232C"/>
+              <circle cx="80" cy="67" r="3.5" fill="#3B232C"/>
+              <circle cx="61.2" cy="65.8" r="1.2" fill="#FFFFFF"/>
+              <circle cx="81.2" cy="65.8" r="1.2" fill="#FFFFFF"/>
+              <ellipse cx="53" cy="74" rx="4.5" ry="2.5" fill="#F45B8C" opacity="0.45"/>
+              <ellipse cx="87" cy="74" rx="4.5" ry="2.5" fill="#F45B8C" opacity="0.45"/>
+              <path d="M64 77 Q70 83 76 77" stroke="#BE2557" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <rect x="46" y="96" width="48" height="30" rx="5" fill="#FFF9F4" stroke="#BE2557" stroke-width="2.5"/>
+              <line x1="70" y1="96" x2="70" y2="126" stroke="#BE2557" stroke-width="2"/>
+              <line x1="52" y1="104" x2="65" y2="104" stroke="#F45B8C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="52" y1="110" x2="65" y2="110" stroke="#F45B8C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="75" y1="104" x2="88" y2="104" stroke="#F45B8C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="75" y1="110" x2="88" y2="110" stroke="#F45B8C" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- WIDGET KALENDER SIKLUS INTERAKTIF & PREDIKSI HAID/SUCI (LANGSUNG DI BERANDA) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-blush-200 shadow-sm space-y-5">
+          <div class="flex items-center justify-between gap-3 pb-3 border-b-2 border-blush-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-blush-100 border-2 border-blush-300 text-blush-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-circle-notch text-base"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-black text-base sm:text-lg text-blush-900">Siklus Haid & Masa Suci</h3>
+                <p class="text-[11px] text-gray-500">Ketuk tanggal pada lingkaran untuk melihat status harinya.</p>
+              </div>
+            </div>
+
+            <!-- Navigasi Bulan -->
+            <div class="flex items-center gap-1.5">
+              <button onclick="changeHomeCalendarMonth(-1)" class="w-8 h-8 rounded-xl bg-blush-50 hover:bg-blush-100 border-2 border-blush-200 text-blush-700 flex items-center justify-center transition" aria-label="Bulan Sebelumnya">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+              </button>
+              <span id="home-cal-month-label" class="font-display font-extrabold text-xs sm:text-sm text-blush-800 px-2 min-w-[115px] text-center"></span>
+              <button onclick="changeHomeCalendarMonth(1)" class="w-8 h-8 rounded-xl bg-blush-50 hover:bg-blush-100 border-2 border-blush-200 text-blush-700 flex items-center justify-center transition" aria-label="Bulan Berikutnya">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Circular Cycle Wheel Aesthetic -->
+          <div class="flex flex-col items-center justify-center pt-1">
+            <div id="home-circular-wheel-container" class="w-full max-w-[330px] sm:max-w-[365px] aspect-square mx-auto"></div>
+          </div>
+
+          <!-- Kartu Pengingat Prediksi Haid Berikutnya -->
+          <div id="home-cycle-prediction-box" class="bg-cream-100 rounded-2xl p-3.5 sm:p-4 border-2 border-cream-300 text-xs text-gray-700 leading-relaxed"></div>
+
+          <!-- Tombol Buka Kalkulator Siklus -->
+          <button onclick="switchTab('siklus')" class="btn-3d-pink w-full text-white font-display font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-sm">
+            <i class="fa-solid fa-calculator text-sm"></i>
+            <span>Buka Kalkulator Siklus</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Kontainer Unit & Winding Path -->
+        <div id="learning-path-container" class="space-y-10 pb-8"></div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: PUSTAKA KITAB & DALIL (SAFINATUN NAJAH & FATHUL QARIB)     -->
+      <!-- ================================================================= -->
+      <section id="tab-kitab" class="tab-section hidden pop-in space-y-6">
+        <div class="bg-gradient-to-r from-peach-100 to-blush-100 rounded-3xl p-5 sm:p-6 border-2 border-blush-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block bg-white text-peach-600 font-display font-extrabold text-[11px] px-3 py-1 rounded-full border border-peach-200 mb-2">
+              Rujukan Utama Madzhab Syafi'i
+            </span>
+            <h2 class="font-display font-black text-xl sm:text-2xl text-blush-900">Pustaka Kitab & Dalil Fiqih</h2>
+            <p class="text-xs sm:text-sm text-gray-600 mt-1">Kumpulan matan dan syarah terpilih dari <strong>Safinatun Najah</strong>, <strong>Fathul Qarib</strong>, serta dalil Al-Qur'an dan Hadits.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterKitab('all')" id="filter-kitab-all" class="kitab-filter-btn px-3.5 py-2 rounded-2xl font-display font-extrabold text-xs bg-blush-500 text-white shadow-sm">Semua</button>
+            <button onclick="filterKitab('Safinatun Najah')" id="filter-kitab-safinah" class="kitab-filter-btn px-3.5 py-2 rounded-2xl font-display font-extrabold text-xs bg-white text-blush-700 border-2 border-blush-200">Safinatun Najah</button>
+            <button onclick="filterKitab('Fathul Qarib')" id="filter-kitab-fathul" class="kitab-filter-btn px-3.5 py-2 rounded-2xl font-display font-extrabold text-xs bg-white text-blush-700 border-2 border-blush-200">Fathul Qarib</button>
+          </div>
+        </div>
+
+        <div id="kitab-list-container" class="space-y-4"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: KALKULATOR SIMULASI HUKUM DARAH & RIWAYAT SIKLUS           -->
+      <!-- ================================================================= -->
+      <section id="tab-siklus" class="tab-section hidden pop-in space-y-6">
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-blush-200 shadow-sm space-y-5">
+          <div class="flex items-center gap-3 pb-3 border-b-2 border-blush-100">
+            <div class="w-11 h-11 rounded-2xl bg-blush-100 border-2 border-blush-300 text-blush-600 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-calculator text-lg"></i>
+            </div>
+            <div>
+              <h2 class="font-display font-black text-lg sm:text-xl text-blush-900">Kalkulator Hukum Darah (Madzhab Syafi'i)</h2>
+              <p class="text-xs text-gray-500">Simulasikan status hukum darah berdasarkan kaidah <em>Safinatun Najah</em> & <em>Fathul Qarib</em>.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-display font-extrabold text-xs text-blush-800 mb-1.5">Kondisi Keluarnya Darah</label>
+              <select id="calc-condition" onchange="toggleCalcFields()" class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/40 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-gray-800 focus:outline-none focus:border-blush-500">
+                <option value="haid">Darah Alami / Rutin (Bukan Pasca Melahirkan)</option>
+                <option value="nifas">Darah Setelah Melahirkan / Keguguran Janin</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-display font-extrabold text-xs text-blush-800 mb-1.5">Tanggal Mulai Keluar Darah</label>
+              <input type="date" id="calc-start-date" class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/40 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-gray-800 focus:outline-none focus:border-blush-500">
+            </div>
+
+            <div>
+              <label class="block font-display font-extrabold text-xs text-blush-800 mb-1.5">Total Durasi Keluar Darah (Jam)</label>
+              <input type="number" id="calc-duration-hours" min="1" max="2000" value="144" placeholder="Contoh: 144 jam (6 hari)" class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/40 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-gray-800 focus:outline-none focus:border-blush-500">
+              <span class="text-[10px] text-gray-500 mt-1 block">Catatan: 24 jam = 1 hari • 360 jam = 15 hari • 1.440 jam = 60 hari</span>
+            </div>
+
+            <div id="calc-suci-field">
+              <label class="block font-display font-extrabold text-xs text-blush-800 mb-1.5">Jeda Masa Suci dari Haid Sebelumnya (Hari)</label>
+              <input type="number" id="calc-clean-days" min="0" max="365" value="23" placeholder="Contoh: 23 hari" class="w-full rounded-2xl border-2 border-blush-200 bg-blush-50/40 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-gray-800 focus:outline-none focus:border-blush-500">
+              <span class="text-[10px] text-gray-500 mt-1 block">Minimal masa suci pemisah dua haid (<em>aqalluth thuhri</em>) = 15 hari</span>
+            </div>
+          </div>
+
+          <button onclick="analyzeCycleCalculation()" class="btn-3d-pink w-full text-white font-display font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Analisis Hukum Fiqih & Simpan ke Kalender (+15 XP)</span>
+          </button>
+
+          <div id="calc-result-box" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-2.5"></div>
+        </div>
+
+        <!-- Riwayat Simulasi Siklus -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-blush-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-black text-base sm:text-lg text-blush-900">Riwayat Pencatatan Siklus</h3>
+            <button onclick="clearCycleHistory()" class="text-xs font-display font-extrabold text-rose-500 hover:underline">Hapus Riwayat</button>
+          </div>
+          <div id="cycle-history-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 4: KUIS STUDI KASUS, PROFIL & SERTIFIKAT KELULUSAN DIGITAL    -->
+      <!-- ================================================================= -->
+      <section id="tab-kuis" class="tab-section hidden pop-in space-y-8">
+
+        <!-- SERTIFIKAT KELULUSAN DIGITAL (MINI-SERTIFIKAT FIQIHER) -->
+        <div id="certificate-section" class="bg-gradient-to-br from-white via-blush-50/70 to-amber-50/60 rounded-3xl p-5 sm:p-7 border-2 border-amber-300/80 shadow-md space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b-2 border-blush-100">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm border-2 border-amber-200">
+                <i class="fa-solid fa-award text-2xl"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-display font-black text-lg sm:text-xl text-blush-900">Mini-Sertifikat Kelulusan Digital</h2>
+                  <span id="cert-status-pill" class="bg-rose-100 text-rose-800 border border-rose-300 font-display font-extrabold text-[10px] px-2.5 py-0.5 rounded-full">
+                    Terkunci (Lengkapi Syarat)
+                  </span>
+                </div>
+                <p class="text-xs text-gray-600 mt-0.5">Penghargaan apresiasi setelah menamatkan 11 level peta belajar & evaluasi akhir studi kasus.</p>
+              </div>
+            </div>
+
+            <!-- Sakelar Mode Pratinjau Demo (untuk keperluan presentasi/sidang skripsi) -->
+            <button onclick="toggleCertificateDemoMode()" id="btn-cert-demo-toggle"
+              class="self-start sm:self-center inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl border-2 font-display font-extrabold text-xs transition bg-white border-blush-200 text-blush-700 hover:bg-blush-50">
+              <i class="fa-solid fa-eye"></i>
+              <span id="cert-demo-toggle-text">Mode Pratinjau Demo: NONAKTIF</span>
+            </button>
+          </div>
+
+          <!-- Indikator Syarat Kelulusan Gamifikasi -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div id="cert-req-levels" class="bg-white rounded-2xl p-3.5 border-2 border-blush-200 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span id="cert-req-levels-icon" class="w-8 h-8 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-map-pin"></i>
+                </span>
+                <div>
+                  <div class="font-display font-extrabold text-xs text-blush-900">Tamat Peta Belajar</div>
+                  <div class="text-[11px] text-gray-500">Selesaikan seluruh 11 level materi</div>
+                </div>
+              </div>
+              <span id="cert-req-levels-val" class="font-display font-black text-xs px-2.5 py-1 rounded-xl bg-blush-50 text-blush-700 border border-blush-200">0 / 11</span>
+            </div>
+
+            <div id="cert-req-quiz" class="bg-white rounded-2xl p-3.5 border-2 border-blush-200 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span id="cert-req-quiz-icon" class="w-8 h-8 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-star"></i>
+                </span>
+                <div>
+                  <div class="font-display font-extrabold text-xs text-blush-900">Lulus Evaluasi Akhir</div>
+                  <div class="text-[11px] text-gray-500">Skor kuis studi kasus minimal 80%</div>
+                </div>
+              </div>
+              <span id="cert-req-quiz-val" class="font-display font-black text-xs px-2.5 py-1 rounded-xl bg-blush-50 text-blush-700 border border-blush-200">0%</span>
+            </div>
+          </div>
+
+          <!-- Form Personalisasi Nama & Kampus/NIM -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-white/90 p-4 rounded-2xl border-2 border-blush-200">
+            <div>
+              <label for="cert-input-name" class="block font-display font-extrabold text-xs text-blush-800 mb-1">
+                Nama Lengkap Penerima Sertifikat
+              </label>
+              <input type="text" id="cert-input-name" oninput="updateCertificateFields()" placeholder="Contoh: Siti Aisyah Rahmawati, S.Pd."
+                class="w-full rounded-xl border-2 border-blush-200 bg-blush-50/40 px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-800 focus:outline-none focus:border-blush-500">
+            </div>
+            <div>
+              <label for="cert-input-campus" class="block font-display font-extrabold text-xs text-blush-800 mb-1">
+                Asal Kampus / Program Studi / NIM
+              </label>
+              <input type="text" id="cert-input-campus" oninput="updateCertificateFields()" placeholder="Contoh: Mahasiswa PAI • NIM 210101045"
+                class="w-full rounded-xl border-2 border-blush-200 bg-blush-50/40 px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-800 focus:outline-none focus:border-blush-500">
+            </div>
+          </div>
+
+          <!-- Kanvas Pratinjau Visual Sertifikat (Pink Pastel & Gold dengan Ornamen Islami) -->
+          <div class="relative rounded-3xl overflow-hidden border-2 border-amber-300 bg-cream-50 shadow-inner p-2 sm:p-3">
+            <canvas id="fiqiher-cert-canvas" class="w-full h-auto rounded-2xl block shadow-sm"></canvas>
+
+            <!-- Overlay Gembok jika syarat belum terpenuhi DAN Mode Pratinjau Demo dimatikan -->
+            <div id="cert-lock-overlay" class="absolute inset-0 bg-blush-950/65 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center text-white">
+              <div class="w-14 h-14 rounded-2xl bg-amber-400 text-blush-950 flex items-center justify-center mb-3 shadow-lg">
+                <i class="fa-solid fa-lock text-2xl"></i>
+              </div>
+              <h4 class="font-display font-black text-base sm:text-lg">Sertifikat Masih Terkunci</h4>
+              <p class="text-xs text-blush-100 max-w-md mt-1 leading-relaxed">
+                Selesaikan seluruh <strong>11 level peta belajar</strong> dan capai skor <strong>minimal 80%</strong> pada evaluasi studi kasus, atau aktifkan <strong>Mode Pratinjau Demo</strong> untuk melihat contoh sertifikat.
+              </p>
+              <button onclick="toggleCertificateDemoMode(true)" class="mt-4 bg-amber-400 hover:bg-amber-300 text-blush-950 font-display font-extrabold text-xs px-4 py-2 rounded-xl shadow transition">
+                Aktifkan Mode Pratinjau Demo
+              </button>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Unduh PNG -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+            <p class="text-[11px] text-gray-500 text-center sm:text-left">
+              <i class="fa-solid fa-circle-info text-blush-500 mr-1"></i>
+              Sertifikat memuat rujukan kitab <em>Safinatun Najah</em> & <em>Fathul Qarib</em> beserta kode verifikasi unik.
+            </p>
+            <button onclick="downloadCertificatePNG()" id="btn-download-cert"
+              class="btn-3d-pink w-full sm:w-auto text-white font-display font-extrabold text-xs sm:text-sm px-5 py-3 rounded-2xl flex items-center justify-center gap-2 shadow-sm">
+              <i class="fa-solid fa-download"></i>
+              <span>Unduh Sertifikat (PNG)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- GALERI LENCANA PENCAPAIAN -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-blush-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-display font-black text-lg sm:text-xl text-blush-800">Galeri Lencana Pencapaian</h2>
+              <p class="text-xs text-gray-500">Kumpulkan semua lencana dengan menyelesaikan peta belajar, cek siklus, dan kuis!</p>
+            </div>
+            <span id="badge-summary-pill" class="bg-amber-100 text-amber-800 font-display font-extrabold text-xs px-3 py-1.5 rounded-full border border-amber-300">
+              1 / 6 Terbuka
+            </span>
+          </div>
+
+          <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 pt-2"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-blush-200 shadow-sm">
+          <div id="quiz-arena"></div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR                                          -->
+  <!-- ===================================================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t-2 border-blush-200 z-30 px-2 py-2 shadow-[0_-4px_20px_rgba(244,91,140,0.08)]">
+    <div class="grid grid-cols-4 gap-1">
+      <button onclick="switchTab('peta')" id="mob-nav-peta" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl bg-blush-100 text-blush-600 transition">
+        <i class="fa-solid fa-map-location-dot text-base mb-0.5"></i>
+        <span class="font-display font-extrabold text-[10px]">Peta Belajar</span>
+      </button>
+      <button onclick="switchTab('kitab')" id="mob-nav-kitab" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-gray-400 transition">
+        <i class="fa-solid fa-book-quran text-base mb-0.5"></i>
+        <span class="font-display font-bold text-[10px]">Kitab & Dalil</span>
+      </button>
+      <button onclick="switchTab('siklus')" id="mob-nav-siklus" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-gray-400 transition">
+        <i class="fa-solid fa-calendar-days text-base mb-0.5"></i>
+        <span class="font-display font-bold text-[10px]">Cek Siklus</span>
+      </button>
+      <button onclick="switchTab('kuis')" id="mob-nav-kuis" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-gray-400 transition">
+        <i class="fa-solid fa-award text-base mb-0.5"></i>
+        <span class="font-display font-bold text-[10px]">Sertifikat & Kuis</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL STEP-BY-STEP LESSON CARDS                                       -->
+  <!-- ===================================================================== -->
+  <div id="lesson-modal" class="fixed inset-0 z-50 hidden bg-blush-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white w-full max-w-2xl rounded-3xl border-2 border-blush-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] pop-in">
+
+      <div class="px-5 py-4 bg-blush-50 border-b-2 border-blush-100 flex items-center gap-4">
+        <button onclick="closeLessonModal()" class="w-9 h-9 rounded-xl bg-white border-2 border-blush-200 text-blush-600 hover:bg-blush-100 flex items-center justify-center transition shrink-0" aria-label="Tutup Materi">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+        <div class="flex-1 h-3.5 bg-blush-200/70 rounded-full overflow-hidden p-0.5">
+          <div id="modal-step-bar" class="h-full bg-blush-500 rounded-full transition-all duration-300" style="width: 33%"></div>
+        </div>
+        <span id="modal-step-counter" class="font-display font-extrabold text-xs text-blush-700 shrink-0">1 / 3</span>
+      </div>
+
+      <div id="modal-step-body" class="p-5 sm:p-7 overflow-y-auto flex-1 space-y-5"></div>
+
+      <div class="px-5 py-4 bg-cream-50 border-t-2 border-blush-100 flex items-center justify-between gap-3">
+        <button onclick="prevLessonStep()" id="btn-prev-step" class="btn-3d-white px-4 py-2.5 rounded-2xl font-display font-extrabold text-xs sm:text-sm text-blush-700 disabled:opacity-40">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+        </button>
+        <button onclick="nextLessonStep()" id="btn-next-step" class="btn-3d-pink px-6 py-2.5 rounded-2xl font-display font-extrabold text-xs sm:text-sm text-white flex items-center gap-2">
+          <span>Lanjut</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA MATERI PETA BELAJAR (11 LEVEL: HAID, NIFAS, & ISTIHADHAH)
+    // =========================================================================
+    const LEARNING_UNITS = [
+      {
+        unitId: 'unit-haid',
+        unitTitle: 'Unit 1: Fiqih Haid (Madzhab Syafi’i)',
+        unitSubtitle: 'Hakikat, batas durasi, masa suci, warna darah, larangan, dan mandi wajib',
+        theme: 'pink',
+        iconSvg: `
+          <svg viewBox="0 0 64 64" class="w-12 h-12" aria-label="Ikon Bab Haid">
+            <circle cx="32" cy="32" r="30" fill="#FFE0EB"/>
+            <path d="M32 14 C32 14 20 28 20 37 C20 43.6 25.4 49 32 49 C38.6 49 44 43.6 44 37 C44 28 32 14 32 14 Z" fill="#F45B8C"/>
+            <circle cx="28" cy="36" r="3" fill="#FFF" opacity="0.45"/>
+          </svg>
+        `,
+        nodes: [
+          {
+            id: 'haid-1',
+            title: '1. Hakikat & Usia Haid',
+            xp: 20,
+            pasalHeader: {
+              source: 'Fathul Qarib • Pasal Darah Wanita',
+              tokens: [
+                { ar: 'وَالْحَيْضُ', latin: 'Wal-haidhu', arti: 'Dan adapun haid itu', note: 'Pembuka definisi haid dalam kitab Fathul Qarib.' },
+                { ar: 'هُوَ الدَّمُ الْخَارِجُ', latin: 'huwad-damul khariju', arti: 'adalah darah yang keluar', note: 'Darah alami yang keluar dari rahim wanita.' },
+                { ar: 'مِنْ فَرْجِ الْمَرْأَةِ', latin: 'min farjil mar’ati', arti: 'dari kemaluan wanita', note: 'Tempat keluarnya darah khusus wanita.' },
+                { ar: 'عَلَى سَبِيلِ الصِّحَّةِ', latin: '‘ala sabilish-shihhah', arti: 'dalam keadaan sehat', note: 'Bukan karena penyakit, luka, atau setelah melahirkan.' },
+                { ar: 'مِنْ غَيْرِ سَبَبِ الْوِلَادَةِ', latin: 'min ghairi sababil wiladah', arti: 'bukan sebab melahirkan', note: 'Pembeda utama antara darah haid dan darah nifas.' }
+              ]
+            },
+            steps: [
+              {
+                tag: 'Definisi Syar’i & Dalil',
+                heading: 'Pengertian Haid dalam Madzhab Syafi’i',
+                content: `
+                  <p>Menurut <strong>Fathul Qarib</strong>, <strong>haid</strong> secara bahasa berarti mengalir, sedangkan secara syara’ adalah darah alami yang keluar dari pangkal rahim wanita dalam keadaan sehat (bukan karena penyakit/luka dan bukan sebab melahirkan) pada waktu-waktu tertentu.</p>
+                  <p><strong>Dalil Al-Qur'an (QS. Al-Baqarah: 222):</strong> Allah SWT berfirman bahwa haid adalah suatu kotoran (<em>adza</em>), sehingga suami diperintahkan menjauhi hubungan intim hingga istri suci dan bersuci.</p>
+                `,
+                diagramHtml: `
+                  <div class="bg-blush-50 rounded-2xl p-4 border-2 border-blush-200 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center">
+                    <div class="bg-white p-3 rounded-xl border border-blush-200">
+                      <div class="text-blush-600 font-display font-black text-xs">1. Darah Alami</div>
+                      <p class="text-[11px] text-gray-600 mt-1">Keluar rutin secara fitrah, bukan darah luka/penyakit.</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-blush-200">
+                      <div class="text-blush-600 font-display font-black text-xs">2. Usia ≥ 9 Tahun</div>
+                      <p class="text-[11px] text-gray-600 mt-1">Minimal 9 tahun Qamariyah kurang sedikit (&lt;16 hari).</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-blush-200">
+                      <div class="text-blush-600 font-display font-black text-xs">3. Bukan Nifas</div>
+                      <p class="text-[11px] text-gray-600 mt-1">Keluar tanpa didahului proses persalinan.</p>
+                    </div>
+                  </div>
+                `,
+                highlight: 'Jika seorang anak perempuan mengeluarkan darah sebelum genap usia 9 tahun Qamariyah (kurang 16 hari atau lebih), maka darah tersebut dihukumi istihadhah (darah penyakit), bukan haid.'
+              },
+              {
+                tag: 'Syarat Usia Minimal',
+                heading: 'Batas Awal Usia Haid (9 Tahun Qamariyah)',
+                content: `
+                  <p>Dalam <strong>Safinatun Najah</strong> dan <strong>Fathul Qarib</strong>, batas usia minimal seorang wanita mengalami haid adalah <strong>9 tahun Hijriyah/Qamariyah</strong> kurang sedikit (yakni kurang dari 16 hari sebelum genap 9 tahun Qamariyah).</p>
+                  <p>Apabila darah keluar pada usia 8 tahun Qamariyah misalnya, maka ia tetap wajib shalat karena darah tersebut bukan haid.</p>
+                `,
+                highlight: 'Usia 9 tahun Qamariyah setara dengan sekitar 8 tahun 8 bulan lebih beberapa hari dalam kalender Masehi.'
+              }
+            ]
+          },
+          {
+            id: 'haid-2',
+            title: '2. Durasi Haid (24 Jam – 15 Hari)',
+            xp: 20,
+            pasalHeader: {
+              source: 'Safinatun Najah • Pasal Batas Haid',
+              tokens: [
+                { ar: 'أَقَلُّ الْحَيْضِ', latin: 'Aqallul haidhi', arti: 'Minimal masa haid itu', note: 'Batas durasi paling sedikit agar darah dihukumi haid.' },
+                { ar: 'يَوْمٌ وَلَيْلَةٌ', latin: 'yaumun wa lailatun', arti: 'sehari semalam (24 jam)', note: 'Baik keluar terus-menerus maupun terputus-putus dalam rentang 15 hari.' },
+                { ar: 'وَغَالِبُهُ سِتٌّ أَوْ سَبْعٌ', latin: 'wa ghalibuhu sittun au sab’un', arti: 'dan umumnya 6 atau 7 hari', note: 'Kebiasaan mayoritas wanita pada umumnya.' },
+                { ar: 'وَأَكْثَرُهُ خَمْسَةَ عَشَرَ يَوْمًا', latin: 'wa aktsaruhu khamsata ‘asyara yauman', arti: 'dan maksimalnya 15 hari', note: 'Beserta 15 malamnya; lebih dari itu dihukumi istihadhah.' }
+              ]
+            },
+            steps: [
+              {
+                tag: 'Ketentuan Durasi Haid',
+                heading: 'Tiga Patokan Waktu Haid dalam Madzhab Syafi’i',
+                content: `
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Minimal Haid (Aqallul Haid):</strong> Sehari semalam atau <strong>24 jam</strong>. Jika keluar terputus-putus, dijumlahkan jam keluarnya dalam rentang maksimal 15 hari; bila genap 24 jam maka sah sebagai haid.</li>
+                    <li><strong>Umumnya Haid (Ghalibul Haid):</strong> <strong>6 atau 7 hari</strong>.</li>
+                    <li><strong>Maksimal Haid (Aktsarul Haid):</strong> <strong>15 hari 15 malam</strong> (360 jam).</li>
+                  </ul>
+                `,
+                diagramHtml: `
+                  <div class="bg-cream-100 rounded-2xl p-4 border-2 border-blush-200 space-y-2">
+                    <div class="text-[11px] font-display font-extrabold text-blush-800 text-center">Garis Waktu Durasi Haid (Safinatun Najah)</div>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                      <div class="bg-blush-100 p-2.5 rounded-xl border border-blush-300">
+                        <div class="font-display font-black text-blush-700 text-xs">Minimal</div>
+                        <div class="font-display font-black text-sm text-blush-950 mt-0.5">24 Jam</div>
+                        <div class="text-[10px] text-gray-600">&lt;24 jam = Istihadhah</div>
+                      </div>
+                      <div class="bg-blush-500 text-white p-2.5 rounded-xl shadow-sm">
+                        <div class="font-display font-black text-xs">Umumnya</div>
+                        <div class="font-display font-black text-sm mt-0.5">6 – 7 Hari</div>
+                        <div class="text-[10px] text-blush-100">Kebiasaan mayoritas</div>
+                      </div>
+                      <div class="bg-amber-100 p-2.5 rounded-xl border border-amber-300">
+                        <div class="font-display font-black text-amber-800 text-xs">Maksimal</div>
+                        <div class="font-display font-black text-sm text-amber-950 mt-0.5">15 Hari</div>
+                        <div class="text-[10px] text-amber-800">&gt;15 hari = Istihadhah</div>
+                      </div>
+                    </div>
+                  </div>
+                `,
+                highlight: 'Kaidah Naqa’ (masa jeda bersih di sela-sela darah dalam rentang 15 hari): selama darah belum melampaui hari ke-15 dan total darah mencapai 24 jam, seluruh rentang tersebut dihukumi haid.'
+              }
+            ]
+          },
+          {
+            id: 'haid-3',
+            title: '3. Masa Suci Minimal (15 Hari)',
+            xp: 20,
+            pasalHeader: {
+              source: 'Safinatun Najah • Pasal Masa Suci',
+              tokens: [
+                { ar: 'أَقَلُّ الطُّهْرِ', latin: 'Aqalluth-thuhri', arti: 'Minimal masa suci', note: 'Jeda bersih yang memisahkan antara dua siklus haid.' },
+                { ar: 'بَيْنَ الْحَيْضَتَيْنِ', latin: 'bainal haidhataini', arti: 'di antara dua haid itu', note: 'Syarat agar darah berikutnya bisa disebut siklus haid baru.' },
+                { ar: 'خَمْسَةَ عَشَرَ يَوْمًا', latin: 'khamsata ‘asyara yauman', arti: 'adalah 15 hari (15 malam)', note: 'Jika keluar darah sebelum genap 15 hari suci, bukan haid baru.' },
+                { ar: 'وَلَا حَدَّ لِأَكْثَرِهِ', latin: 'wa la hadda li-aktsarihi', arti: 'dan tiada batas maksimalnya', note: 'Wanita boleh suci berbulan-bulan atau bertahun-tahun.' }
+              ]
+            },
+            steps: [
+              {
+                tag: 'Aqalluth Thuhri',
+                heading: 'Batas Pemisah Dua Siklus Haid',
+                content: `
+                  <p>Menurut <strong>Safinatun Najah</strong>, minimal masa suci yang memisahkan antara satu haid dengan haid berikutnya adalah <strong>15 hari 15 malam</strong>. Umumnya masa suci adalah <strong>23 atau 24 hari</strong> (menyesuaikan kebiasaan haid 7 atau 6 hari), sedangkan batas maksimalnya <strong>tidak terbatas</strong>.</p>
+                  <p>Jika seorang wanita selesai haid 7 hari, lalu suci 10 hari, kemudian keluar darah lagi: darah yang keluar pada hari ke-11 suci tersebut <strong>bukan haid baru</strong> (karena belum genap 15 hari masa suci), sehingga dihukumi <strong>istihadhah</strong> sampai genap jeda 15 hari.</p>
+                `,
+                highlight: 'Inilah alasan fitur Circular Cycle Wheel di beranda Fiqiher selalu menandai batas 15 hari masa suci minimal (aqalluth thuhri).'
+              }
+            ]
+          },
+          {
+            id: 'haid-4',
+            title: '4. Warna & Sifat Darah Haid',
+            xp: 20,
+            pasalHeader: {
+              source: 'Fathul Qarib • Urutan Kekuatan Darah',
+              tokens: [
+                { ar: 'وَأَلْوَانُ الدَّمِ خَمْسَةٌ', latin: 'Wa alwanud-dami khamsatun', arti: 'Dan warna darah itu ada lima', note: 'Tingkatan warna darah dari yang paling kuat hingga paling lemah.' },
+                { ar: 'السَّوَادُ وَالْحُمْرَةُ', latin: 'as-sawadu wal-humratu', arti: 'hitam dan merah', note: 'Hitam adalah warna darah terkuat, disusul merah.' },
+                { ar: 'وَالشُّقْرَةُ وَالصُّفْرَةُ', latin: 'wasy-syuqratu wash-shufratu', arti: 'merah kekuningan (cokelat) dan kuning', note: 'Cairan kuning/cokelat di masa haid tetap dihukumi haid.' },
+                { ar: 'وَالْكُدْرَةُ', latin: 'wal-kudratu', arti: 'dan keruh (antara putih dan hitam)', note: 'Tingkatan warna kelima dalam kajian Fathul Qarib.' }
+              ]
+            },
+            steps: [
+              {
+                tag: 'Shifat ad-Dam',
+                heading: '5 Tingkatan Warna Darah dalam Fathul Qarib',
+                content: `
+                  <p>Dalam <strong>Fathul Qarib</strong>, mengenali kekuatan warna darah sangat penting terutama bagi wanita <em>mustahadhah mumayyizah</em> (yang mampu membedakan darah kuat dan lemah). Urutannya dari terkuat hingga terlemah adalah:</p>
+                `,
+                diagramHtml: `
+                  <div class="grid grid-cols-5 gap-1.5 text-center">
+                    <div class="p-2.5 rounded-xl bg-neutral-900 text-white">
+                      <div class="font-display font-black text-[11px]">1. Hitam</div>
+                      <div class="text-[9px] opacity-80 mt-0.5">Aswad (Terkuat)</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-rose-700 text-white">
+                      <div class="font-display font-black text-[11px]">2. Merah</div>
+                      <div class="text-[9px] opacity-80 mt-0.5">Ahmar</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-amber-800 text-white">
+                      <div class="font-display font-black text-[11px]">3. Cokelat</div>
+                      <div class="text-[9px] opacity-80 mt-0.5">Ashqar</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-amber-400 text-amber-950">
+                      <div class="font-display font-black text-[11px]">4. Kuning</div>
+                      <div class="text-[9px] mt-0.5">Ashfar</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-stone-400 text-stone-950">
+                      <div class="font-display font-black text-[11px]">5. Keruh</div>
+                      <div class="text-[9px] mt-0.5">Akdar (Terlemah)</div>
+                    </div>
+                  </div>
+                `,
+                highlight: 'Selama cairan kuning (ashfar) atau keruh (akdar) masih keluar di dalam rentang waktu haid (maksimal 15 hari), ia tetap dihukumi bagian dari darah haid.'
+              }
+            ]
+          },
+          {
+            id: 'haid-5',
+            title: '5. Larangan Saat Haid & Qadha',
+            xp: 25,
+            pasalHeader: {
+              source: 'Safinatun Najah • Perkara Haram Bagi Haid',
+              tokens: [
+                { ar: 'يَحْرُمُ بِالْحَيْضِ', latin: 'Yahrumu bil-haidhi', arti: 'Diharamkan sebab haid', note: 'Perkara yang haram dilakukan wanita yang sedang haid atau nifas.' },
+                { ar: 'الصَّلَاةُ وَالصَّوْمُ', latin: 'ash-shalatu wash-shaumu', arti: 'shalat dan puasa', note: 'Shalat tidak di-qadha, sedangkan puasa Ramadhan wajib di-qadha.' },
+                { ar: 'وَقِرَاءَةُ الْقُرْآنِ وَمَسُّ الْمُصْحَفِ', latin: 'wa qira’atul Qur’ani wa massul mushafi', arti: 'membaca Al-Qur’an & menyentuh mushaf', note: 'Termasuk membawa mushaf kecuali dalam keadaan darurat.' },
+                { ar: 'وَدُخُولُ الْمَسْجِدِ وَالطَّوَافُ', latin: 'wa dukhulul masjidi wath-thawafu', arti: 'masuk masjid dan thawaf', note: 'Serta hubungan suami-istri dan istimta’ antara pusar & lutut.' }
+              ]
+            },
+            steps: [
+              {
+                tag: '8 Perkara yang Diharamkan',
+                heading: 'Larangan Ibadah & Ketentuan Qadha Setelah Suci',
+                content: `
+                  <p>Menurut <strong>Safinatun Najah</strong> dan <strong>Fathul Qarib</strong>, ada 8 perkara yang diharamkan bagi wanita haid dan nifas:</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div class="bg-blush-50 p-2.5 rounded-xl border border-blush-200"><strong>1. Shalat</strong> (Fardhu/Sunnah — <em>tidak di-qadha</em>)</div>
+                    <div class="bg-blush-50 p-2.5 rounded-xl border border-blush-200"><strong>2. Puasa</strong> (Fardhu/Sunnah — <em>wajib di-qadha</em>)</div>
+                    <div class="bg-blush-50 p-2.5 rounded-xl border border-blush-200"><strong>3. Membaca Al-Qur'an</strong> (dengan niat tilawah)</div>
+                    <div class="bg-blush-50 p-2.5 rounded-xl border border-blush-200"><strong>4. Menyentuh & Membawa Mushaf</strong></div>
+                    <div class="bg-blush-50 p-2.5 rounded-xl border border-blush-200"><strong>5. Berdiam di Masjid</strong> (atau melintas jika takut menetes)</div>
+                    <div class="bg-blush-50 p-2.5 rounded-xl border border-blush-200"><strong>6. Thawaf</strong> (Fardhu maupun Sunnah)</div>
+                    <div class="bg-blush-50 p-2.5 rounded-xl border border-blush-200"><strong>7. Hubungan Suami-Istri</strong> (<em>Jima'</em>)</div>
+                    <div class="bg-blush-50 p-2.5 rounded-xl border border-blush-200"><strong>8. Bersenang-senang</strong> antara pusar dan lutut</div>
+                  </div>
+                `,
+                highlight: 'Berdzikir, membaca shalawat, berdoa, dan membaca ayat Al-Qur’an dengan niat dzikir/doa (bukan tilawah) tetap diperbolehkan saat haid.'
+              }
+            ]
+          },
+          {
+            id: 'haid-6',
+            title: '6. Tata Cara Mandi Wajib Haid',
+            xp: 25,
+            pasalHeader: {
+              source: 'Safinatun Najah • Fardhu Mandi Wajib',
+              tokens: [
+                { ar: 'فُرُوضُ الْغُسْلِ اثْنَانِ', latin: 'Furudhul ghusli itsnani', arti: 'Fardhu (rukun) mandi wajib ada dua', note: 'Dua hal wajib yang menentukan sah atau tidaknya mandi besar.' },
+                { ar: 'النِّيَّةُ', latin: 'an-niyyatu', arti: 'pertama: niat', note: 'Dilakukan di dalam hati bersamaan saat pertama air mengenai tubuh.' },
+                { ar: 'وَتَعْمِيمُ الْبَدَنِ بِالْمَاءِ', latin: 'wa ta’mimul badani bil-ma’i', arti: 'kedua: meratakan air ke seluruh tubuh', note: 'Mencakup seluruh kulit dan rambut hingga ke pangkal kulit kepala.' }
+              ]
+            },
+            steps: [
+              {
+                tag: 'Rukun & Sunnah Ghusl',
+                heading: 'Tata Cara Bersuci Setelah Darah Haid Berhenti',
+                content: `
+                  <p>Setelah darah haid berhenti, wanita wajib melakukan <strong>mandi besar (ghusl)</strong> dengan memenuhi 2 rukun wajib dalam <em>Safinatun Najah</em>:</p>
+                  <ol class="list-decimal pl-5 space-y-1.5">
+                    <li><strong>Niat dalam hati</strong> bersamaan awal basuhan air: <span class="arabic-text text-lg text-blush-800 block mt-1">نَوَيْتُ الْغُسْلَ لِرَفْعِ حَدَثِ الْحَيْضِ لِلَّهِ تَعَالَى</span> <em>(“Aku niat mandi untuk menghilangkan hadats besar haid karena Allah Ta’ala.”)</em></li>
+                    <li><strong>Meratakan air suci menyucikan ke seluruh permukaan tubuh</strong>, termasuk pangkal rambut, sela jari, lipatan telinga, pusar, dan area kemaluan yang tampak saat jongkok.</li>
+                  </ol>
+                `,
+                highlight: 'Pastikan tidak ada penghalang air (mani’) seperti cat kuku/kuteks yang kedap air sebelum melaksanakan mandi wajib.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        unitId: 'unit-nifas',
+        unitTitle: 'Unit 2: Fiqih Nifas (Madzhab Syafi’i)',
+        unitSubtitle: 'Definisi nifas, durasi sekejap hingga 60 hari, larangan, dan mandi nifas',
+        theme: 'peach',
+        iconSvg: `
+          <svg viewBox="0 0 64 64" class="w-12 h-12" aria-label="Ikon Bab Nifas">
+            <circle cx="32" cy="32" r="30" fill="#FFE2D1"/>
+            <path d="M22 36 C22 26, 42 26, 42 36 C42 44, 37 48, 32 48 C27 48, 22 44, 22 36 Z" fill="#F57C42"/>
+            <circle cx="32" cy="22" r="6" fill="#FF9E6D"/>
+          </svg>
+        `,
+        nodes: [
+          {
+            id: 'nifas-1',
+            title: '1. Hakikat & Durasi Nifas',
+            xp: 25,
+            pasalHeader: {
+              source: 'Safinatun Najah • Pasal Batas Nifas',
+              tokens: [
+                { ar: 'أَقَلُّ النِّفَاسِ لَحْظَةٌ', latin: 'Aqallun nifasi lahdzatun', arti: 'Minimal nifas adalah sekejap', note: 'Satu tetes atau sesaat setelah melahirkan lalu berhenti.' },
+                { ar: 'وَغَالِبُهُ أَرْبَعُونَ يَوْمًا', latin: 'wa ghalibuhu arba’una yauman', arti: 'dan umumnya 40 hari', note: 'Kebiasaan mayoritas wanita pasca persalinan.' },
+                { ar: 'وَأَكْثَرُهُ سِتُّونَ يَوْمًا', latin: 'wa aktsaruhu sittuna yauman', arti: 'dan maksimalnya 60 hari', note: 'Dihitung sejak kosongnya rahim dari bayi/janin.' }
+              ]
+            },
+            steps: [
+              {
+                tag: 'Ta’rif & Waktu Nifas',
+                heading: 'Pengertian dan Batas Waktu Nifas',
+                content: `
+                  <p>Menurut <strong>Fathul Qarib</strong>, <strong>nifas</strong> adalah darah yang keluar dari kemaluan wanita mengiringi atau setelah proses melahirkan (kosongnya rahim), baik melahirkan bayi hidup, meninggal, maupun keguguran yang sudah berbentuk janin (<em>‘alaqah</em> atau <em>mudhghah</em>).</p>
+                `,
+                diagramHtml: `
+                  <div class="grid grid-cols-3 gap-2 text-center bg-peach-100/70 p-3.5 rounded-2xl border-2 border-peach-200">
+                    <div class="bg-white p-2.5 rounded-xl border border-peach-200">
+                      <div class="font-display font-black text-peach-600 text-xs">Minimal</div>
+                      <div class="font-display font-black text-sm text-peach-950 mt-0.5">Sekejap</div>
+                      <div class="text-[10px] text-gray-500">Lahzhah (1 tetes)</div>
+                    </div>
+                    <div class="bg-peach-500 text-white p-2.5 rounded-xl shadow-sm">
+                      <div class="font-display font-black text-xs">Umumnya</div>
+                      <div class="font-display font-black text-sm mt-0.5">40 Hari</div>
+                      <div class="text-[10px] text-peach-100">Mayoritas wanita</div>
+                    </div>
+                    <div class="bg-amber-100 p-2.5 rounded-xl border border-amber-300">
+                      <div class="font-display font-black text-amber-800 text-xs">Maksimal</div>
+                      <div class="font-display font-black text-sm text-amber-950 mt-0.5">60 Hari</div>
+                      <div class="text-[10px] text-amber-800">&gt;60 hari = Istihadhah</div>
+                    </div>
+                  </div>
+                `,
+                highlight: 'Apabila darah terus keluar melewati 60 hari sejak melahirkan, maka darah pada hari ke-61 dan seterusnya dihukumi istihadhah.'
+              }
+            ]
+          },
+          {
+            id: 'nifas-2',
+            title: '2. Larangan & Mandi Wajib Nifas',
+            xp: 25,
+            pasalHeader: {
+              source: 'Fathul Qarib • Hukum Nifas',
+              tokens: [
+                { ar: 'وَحُكْمُ النِّفَاسِ', latin: 'Wa hukmun nifasi', arti: 'Dan hukum-hukum nifas itu', note: 'Seluruh larangan ibadah dan muamalah saat nifas.' },
+                { ar: 'كَحُكْمِ الْحَيْضِ', latin: 'kahukmil haidhi', arti: 'sama seperti hukum haid', note: 'Haram shalat, puasa, menyentuh mushaf, masuk masjid, & jima’.' }
+              ]
+            },
+            steps: [
+              {
+                tag: 'Ibadah & Bersuci Nifas',
+                heading: 'Persamaan Larangan & Niat Mandi Wajib Nifas',
+                content: `
+                  <p>Seluruh perkara yang haram dilakukan saat haid (8 perkara) juga berlaku saat nifas. Setelah darah nifas berhenti, ia wajib mandi besar dengan niat:</p>
+                  <p class="arabic-text text-xl text-peach-900 bg-peach-100/60 p-3 rounded-xl border border-peach-200">
+                    نَوَيْتُ الْغُسْلَ لِرَفْعِ حَدَثِ النِّفَاسِ لِلَّهِ تَعَالَى
+                  </p>
+                  <p><em>“Aku niat mandi untuk menghilangkan hadats besar nifas karena Allah Ta’ala.”</em></p>
+                `,
+                highlight: 'Sama seperti haid: shalat yang ditinggalkan saat nifas tidak wajib di-qadha, sedangkan puasa wajib Ramadhan wajib di-qadha setelah suci.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        unitId: 'unit-istihadhah',
+        unitTitle: 'Unit 3: Fiqih Istihadhah (Madzhab Syafi’i)',
+        unitSubtitle: 'Hakikat darah penyakit, kewajiban shalat & puasa, serta cara bersuci',
+        theme: 'mint',
+        iconSvg: `
+          <svg viewBox="0 0 64 64" class="w-12 h-12" aria-label="Ikon Bab Istihadhah">
+            <circle cx="32" cy="32" r="30" fill="#D1FAE5"/>
+            <path d="M32 16 L46 24 L46 38 C46 46 32 51 32 51 C32 51 18 46 18 38 L18 24 Z" fill="#10B981"/>
+            <path d="M26 33 L30 37 L39 28" stroke="#FFF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `,
+        nodes: [
+          {
+            id: 'istihadhah-1',
+            title: '1. Hakikat & Dalil Istihadhah',
+            xp: 25,
+            pasalHeader: {
+              source: 'Fathul Qarib • Definisi Istihadhah',
+              tokens: [
+                { ar: 'وَالْاِسْتِحَاضَةُ', latin: 'Wal-istihadhatu', arti: 'Dan adapun istihadhah itu', note: 'Jenis darah ketiga yang keluar dari kemaluan wanita.' },
+                { ar: 'هُوَ الدَّمُ الْخَارِجُ', latin: 'huwad-damul khariju', arti: 'adalah darah yang keluar', note: 'Darah yang keluar karena gangguan/pembuluh darah (’irq).' },
+                { ar: 'فِي غَيْرِ أَيَّامِ الْحَيْضِ وَالنِّفَاسِ', latin: 'fi ghairi ayyamil haidhi wan-nifasi', arti: 'di luar hari-hari haid dan nifas', note: 'Seperti darah <24 jam, >15 hari haid, atau >60 hari nifas.' }
+              ]
+            },
+            steps: [
+              {
+                tag: 'Ta’rif & Hadits Shahih',
+                heading: 'Pengertian Istihadhah & Status Ibadahnya',
+                content: `
+                  <p>Menurut <strong>Fathul Qarib</strong>, <strong>istihadhah</strong> adalah darah penyakit yang keluar dari kemaluan wanita di luar waktu haid dan nifas. Dalam hadits riwayat Bukhari & Muslim, Rasulullah SAW bersabda kepada Fatimah binti Abi Hubaisy yang mengalami istihadhah: <em>“Sesungguhnya itu adalah darah penyakit (keringat/pembuluh darah), bukan darah haid.”</em></p>
+                  <p>Oleh karena itu, wanita <em>mustahadhah</em> <strong>tetap wajib shalat fardhu dan berpuasa</strong> sebagaimana wanita suci.</p>
+                `,
+                highlight: 'Jangan meninggalkan shalat saat istihadhah! Jika sempat meninggalkan shalat karena mengira haid, wajib meng-qadha seluruh shalat yang tertinggal.'
+              }
+            ]
+          },
+          {
+            id: 'istihadhah-2',
+            title: '2. Kondisi Mustahadhah (Ringkas)',
+            xp: 25,
+            pasalHeader: {
+              source: 'Fathul Qarib • Pembagian Mustahadhah',
+              tokens: [
+                { ar: 'الْمُبْتَدَأَةُ', latin: 'al-Mubtada’atu', arti: 'Pemula (baru pertama keluar darah)', note: 'Wanita yang belum pernah memiliki riwayat haid dan suci sebelumnya.' },
+                { ar: 'وَالْمُعْتَادَةُ', latin: 'wal-Mu’tadatu', arti: 'dan yang memiliki kebiasaan', note: 'Pernah mengalami haid & suci sebelumnya sehingga punya patokan adat.' },
+                { ar: 'وَالْمُمَيِّزَةُ', latin: 'wal-Mumayyizatu', arti: 'dan yang mampu membedakan darah', note: 'Dapat membedakan darah kuat (hitam/merah) dan darah lemah (kuning).' }
+              ]
+            },
+            steps: [
+              {
+                tag: 'Gambaran Umum Kasus',
+                heading: 'Mengenal Istilah Mu’tadah, Mubtada’ah, & Mumayyizah',
+                content: `
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Mumayyizah:</strong> Wanita yang darahnya memiliki perbedaan sifat jelas (misal 5 hari hitam/merah kental, lalu 15 hari kuning/encer). Darah kuat dihukumi haid, darah lemah dihukumi istihadhah (dengan syarat tamyiz).</li>
+                    <li><strong>Mu’tadah:</strong> Wanita yang tidak bisa membedakan warna darah (<em>ghairu mumayyizah</em>), namun ingat kebiasaan durasi haid dan sucinya di bulan-bulan lalu, maka ia dikembalikan pada kebiasaannya.</li>
+                    <li><strong>Mubtada’ah:</strong> Wanita yang baru pertama kali keluar darah terus-menerus dan tidak bisa membedakan sifat darah, maka haidnya dihukumi 1 hari 1 malam (24 jam) dan 29 hari sisanya dihukumi suci/istihadhah.</li>
+                  </ul>
+                `,
+                highlight: 'Pembagian ini menjadi rujukan utama dalam memisahkan hari haid dan hari istihadhah ketika darah keluar melewati batas maksimal 15 hari.'
+              }
+            ]
+          },
+          {
+            id: 'istihadhah-3',
+            title: '3. Tata Cara Bersuci Mustahadhah',
+            xp: 25,
+            pasalHeader: {
+              source: 'Fathul Qarib • Syarat Shalat Mustahadhah',
+              tokens: [
+                { ar: 'تَغْسِلُ فَرْجَهَا', latin: 'Taghsilu farjaha', arti: 'Ia membasuh kemaluannya', note: 'Membersihkan bekas najis/darah terlebih dahulu setelah masuk waktu shalat.' },
+                { ar: 'وَتَعْصِبُهُ', latin: 'wa ta’shibuhu', arti: 'lalu menyumbat/membalutnya', note: 'Memakai pembalut/kain bersih agar darah tertahan dan tidak menetes.' },
+                { ar: 'وَتَتَوَضَّأُ لِكُلِّ صَلَاةٍ', latin: 'wa tatawadha’u likulli shalatin', arti: 'dan berwudhu untuk setiap shalat fardhu', note: 'Dilakukan setelah masuk waktu shalat dan segera mengerjakan shalat.' }
+              ]
+            },
+            steps: [
+              {
+                tag: 'Praktik Bersuci Tiap Waktu Shalat',
+                heading: '4 Langkah Bersuci Wanita Istihadhah (Fathul Qarib)',
+                content: `
+                  <p>Wanita istihadhah <strong>tidak wajib mandi besar setiap kali hendak shalat</strong> (mandi wajib hanya dilakukan sekali saat masa haid/nifasnya berakhir). Setiap kali masuk waktu shalat fardhu, ia wajib melakukan urutan berikut:</p>
+                `,
+                diagramHtml: `
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center bg-mint-100/70 p-3.5 rounded-2xl border-2 border-mint-300">
+                    <div class="bg-white p-2.5 rounded-xl border border-mint-200">
+                      <div class="font-display font-black text-emerald-700 text-xs">Langkah 1</div>
+                      <div class="text-[11px] font-bold text-gray-800 mt-1">Tunggu Masuk Waktu Shalat</div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-mint-200">
+                      <div class="font-display font-black text-emerald-700 text-xs">Langkah 2</div>
+                      <div class="text-[11px] font-bold text-gray-800 mt-1">Basuh & Pasang Pembalut</div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-mint-200">
+                      <div class="font-display font-black text-emerald-700 text-xs">Langkah 3</div>
+                      <div class="text-[11px] font-bold text-gray-800 mt-1">Wudhu Niat Istibahah</div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-mint-200">
+                      <div class="font-display font-black text-emerald-700 text-xs">Langkah 4</div>
+                      <div class="text-[11px] font-bold text-gray-800 mt-1">Segera Kerjakan Shalat</div>
+                    </div>
+                  </div>
+                `,
+                highlight: 'Satu kali wudhu mustahadhah berlaku untuk satu shalat fardhu (beserta shalat sunnah qabliyah/ba’diyah-nya), dan perlu diperbarui lagi ketika waktu shalat fardhu berikutnya masuk.'
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATA PUSTAKA KITAB & DALIL
+    // =========================================================================
+    const KITAB_DATA = [
+      {
+        kitab: 'Safinatun Najah',
+        bab: 'Fashlun fi Aqallil Haidi wa Aktsarihi',
+        arabic: 'أَقَلُّ الْحَيْضِ يَوْمٌ وَلَيْلَةٌ وَغَالِبُهُ سِتٌّ أَوْ سَبْعٌ وَأَكْثَرُهُ خَمْسَةَ عَشَرَ يَوْمًا بِلَيَالِيهَا.',
+        translation: 'Minimal masa haid adalah sehari semalam (24 jam), umumnya enam atau tujuh hari, dan maksimalnya lima belas hari beserta malamnya.',
+        summary: 'Patokan dasar durasi haid dalam Madzhab Syafi’i untuk membedakan haid sah dengan darah istihadhah.'
+      },
+      {
+        kitab: 'Safinatun Najah',
+        bab: 'Fashlun fi Aqallith Thuhri',
+        arabic: 'أَقَلُّ الطُّهْرِ بَيْنَ الْحَيْضَتَيْنِ خَمْسَةَ عَشَرَ يَوْمًا وَغَالِبُهُ أَرْبَعَةٌ وَعِشْرُونَ يَوْمًا أَوْ ثَلَاثَةٌ وَعِشْرُونَ يَوْمًا وَلَا حَدَّ لِأَكْثَرِهِ.',
+        translation: 'Minimal masa suci di antara dua haid adalah lima belas hari, umumnya dua puluh empat atau dua puluh tiga hari, dan tidak ada batas maksimalnya.',
+        summary: 'Menjadi dasar perhitungan jeda suci minimal 15 hari (aqalluth thuhri) sebelum darah berikutnya dihukumi haid baru.'
+      },
+      {
+        kitab: 'Safinatun Najah',
+        bab: 'Fashlun fi Aqallin Nifasi wa Aktsarihi',
+        arabic: 'أَقَلُّ النِّفَاسِ لَحْظَةٌ وَغَالِبُهُ أَرْبَعُونَ يَوْمًا وَأَكْثَرُهُ سِتُّونَ يَوْمًا.',
+        translation: 'Minimal masa nifas adalah sekejap, umumnya empat puluh hari, dan maksimalnya enam puluh hari.',
+        summary: 'Batas waktu nifas sejak melahirkan; darah yang melampaui 60 hari dihukumi istihadhah.'
+      },
+      {
+        kitab: 'Fathul Qarib',
+        bab: 'Fashlun fi Bayani ad-Dima’ al-Kharijah min al-Farji',
+        arabic: 'وَيَخْرُجُ مِنَ الْفَرْجِ ثَلَاثَةُ دِمَاءٍ: دَمُ الْحَيْضِ وَالنِّفَاسِ وَالْاِسْتِحَاضَةِ.',
+        translation: 'Keluar dari kemaluan wanita tiga macam darah: darah haid, darah nifas, dan darah istihadhah.',
+        summary: 'Klasifikasi pokok tiga jenis darah wanita beserta perbedaan hukum ibadah dan tata cara bersucinya.'
+      },
+      {
+        kitab: 'Fathul Qarib',
+        bab: 'Fashlun fi Shalatil Mustahadhah',
+        arabic: 'وَالْمُسْتَحَاضَةُ تَغْسِلُ فَرْجَهَا وَتَعْصِبُهُ وَتَتَوَضَّأُ لِكُلِّ صَلَاةٍ فَرْضٍ.',
+        translation: 'Wanita mustahadhah membasuh kemaluannya, menyumbatnya (dengan pembalut/kain), dan berwudhu untuk setiap kali shalat fardhu.',
+        summary: 'Tata cara bersuci wanita istihadhah setiap masuk waktu shalat fardhu tanpa perlu mandi wajib berulang kali.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. DATA LENCANA PENCAPAIAN (GAMIFIKASI)
+    // =========================================================================
+    const BADGES_LIST = [
+      {
+        id: 'badge-starter',
+        name: 'Langkah Awal PAI',
+        desc: 'Membuka aplikasi Fiqiher dan memulai belajar.',
+        icon: 'fa-seedling',
+        color: 'bg-blush-50 border-blush-300 text-blush-700',
+        condition: () => true
+      },
+      {
+        id: 'badge-haid',
+        name: 'Ahli Bab Haid',
+        desc: 'Menuntaskan seluruh 6 level materi Bab Haid.',
+        icon: 'fa-droplet',
+        color: 'bg-rose-50 border-rose-300 text-rose-700',
+        condition: (s) => ['haid-1', 'haid-2', 'haid-3', 'haid-4', 'haid-5', 'haid-6'].every(id => s.completedNodes.includes(id))
+      },
+      {
+        id: 'badge-nifas',
+        name: 'Penguasa Bab Nifas',
+        desc: 'Menuntaskan seluruh materi Bab Nifas.',
+        icon: 'fa-baby-carriage',
+        color: 'bg-peach-100 border-peach-300 text-peach-700',
+        condition: (s) => ['nifas-1', 'nifas-2'].every(id => s.completedNodes.includes(id))
+      },
+      {
+        id: 'badge-istihadhah',
+        name: 'Cendekia Istihadhah',
+        desc: 'Menuntaskan seluruh materi Bab Istihadhah.',
+        icon: 'fa-shield-halved',
+        color: 'bg-mint-100 border-mint-300 text-emerald-700',
+        condition: (s) => ['istihadhah-1', 'istihadhah-2', 'istihadhah-3'].every(id => s.completedNodes.includes(id))
+      },
+      {
+        id: 'badge-siklus',
+        name: 'Pengamat Siklus Teliti',
+        desc: 'Mencatat atau menghitung hukum siklus darah.',
+        icon: 'fa-calendar-check',
+        color: 'bg-purple-50 border-purple-300 text-purple-700',
+        condition: (s) => (s.cycleHistory && s.cycleHistory.length > 0) || Object.keys(s.calendarMarks || {}).length > 0
+      },
+      {
+        id: 'badge-mufti',
+        name: 'Lulus Evaluasi Syafi’i',
+        desc: 'Meraih skor minimal 80% pada kuis studi kasus.',
+        icon: 'fa-crown',
+        color: 'bg-amber-50 border-amber-300 text-amber-700',
+        condition: (s) => s.quizBestScore >= 80
+      }
+    ];
+
+    // =========================================================================
+    // 4. DATA KUIS STUDI KASUS FIQIH (5 SOAL APLIKATIF)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Aisyah mengalami keluar darah selama 18 jam lalu berhenti total dan tidak keluar lagi. Menurut kitab Safinatun Najah, bagaimana status hukum darah tersebut?',
+        options: [
+          'Haid sah karena sudah keluar lebih dari 12 jam',
+          'Darah istihadhah (bukan haid) karena kurang dari batas minimal 24 jam',
+          'Darah nifas ringan yang mewajibkan mandi besar',
+          'Haid yang puasanya tidak perlu di-qadha'
+        ],
+        answer: 1,
+        explanation: 'Dalam Safinatun Najah, batas minimal haid (aqallul haidh) adalah sehari semalam (24 jam). Jika kurang dari 24 jam, darah dihukumi istihadhah dan shalat tetap wajib dilaksanakan.'
+      },
+      {
+        q: 'Fatimah telah suci dari haid selama 10 hari, lalu pada hari ke-11 keluar darah lagi. Bagaimana status darah tersebut menurut kaidah aqalluth thuhri?',
+        options: [
+          'Dihukumi siklus haid baru',
+          'Bukan haid baru (dihukumi istihadhah) karena belum genap 15 hari masa suci',
+          'Dihukumi darah nifas',
+          'Wajib meninggalkan shalat selama 7 hari'
+        ],
+        answer: 1,
+        explanation: 'Minimal masa suci pemisah dua haid (aqalluth thuhri) adalah 15 hari 15 malam. Karena jeda suci baru 10 hari, darah tersebut belum bisa dihukumi haid baru.'
+      },
+      {
+        q: 'Setelah masa haidnya berakhir dan ia mandi wajib, ibadah manakah yang wajib di-qadha oleh seorang muslimah?',
+        options: [
+          'Shalat fardhu dan puasa Ramadhan',
+          'Shalat fardhu saja',
+          'Puasa wajib Ramadhan saja, sedangkan shalat tidak di-qadha',
+          'Tidak ada yang wajib di-qadha sama sekali'
+        ],
+        answer: 2,
+        explanation: 'Berdasarkan ijma’ dan keterangan Fathul Qarib, wanita haid dan nifas wajib meng-qadha puasa Ramadhan yang ditinggalkan, namun tidak wajib meng-qadha shalat.'
+      },
+      {
+        q: 'Berapakah batas maksimal masa nifas menurut kitab Safinatun Najah?',
+        options: [
+          '15 hari 15 malam',
+          '40 hari 40 malam',
+          '60 hari 60 malam',
+          '90 hari 90 malam'
+        ],
+        answer: 2,
+        explanation: 'Dalam Safinatun Najah disebutkan: minimal nifas adalah sekejap (lahzhah), umumnya 40 hari, dan maksimalnya 60 hari.'
+      },
+      {
+        q: 'Bagaimana tata cara bersuci yang benar bagi wanita yang sedang mengalami istihadhah ketika hendak melaksanakan shalat fardhu menurut Fathul Qarib?',
+        options: [
+          'Mandi wajib setiap kali hendak melaksanakan shalat fardhu',
+          'Cukup bertayamum meskipun ada air',
+          'Membasuh kemaluan, memasang pembalut/penahan, dan berwudhu setiap masuk waktu shalat fardhu',
+          'Tidak perlu shalat hingga darah berhenti total'
+        ],
+        answer: 2,
+        explanation: 'Menurut Fathul Qarib, wanita mustahadhah tidak wajib mandi besar tiap shalat, melainkan membasuh kemaluan, menyumbat/memakai pembalut, dan berwudhu setiap masuk waktu shalat fardhu lalu segera shalat.'
+      }
+    ];
+
+    // =========================================================================
+    // 5. STATE & LOCALSTORAGE (MODE RILIS PUBLIK / PRODUCTION)
+    // =========================================================================
+    const STORAGE_KEY = 'fiqiher_syafii_safinah_fathulqarib_publish_v1';
+
+    function getInitialPublicState() {
+      const now = new Date();
+      return {
+        xp: 0,
+        streak: 1,
+        lastActiveDate: now.toDateString(),
+        completedNodes: [],
+        quizBestScore: 0,
+        quizAnswers: {},
+        cycleHistory: [],
+        calendarMarks: {},
+        certName: '',
+        certCampus: '',
+        certDemoMode: false,
+        certCode: ''
+      };
+    }
+
+    let state = getInitialPublicState();
+
+    let homeCalDate = new Date();
+    let activeLessonNode = null;
+    let activeLessonStepIdx = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...getInitialPublicState(), ...parsed };
+        }
+        const todayStr = new Date().toDateString();
+        if (state.lastActiveDate && state.lastActiveDate !== todayStr) {
+          const prev = new Date(state.lastActiveDate);
+          const diffDays = Math.round((new Date(todayStr) - prev) / (1000 * 60 * 60 * 24));
+          if (diffDays === 1) {
+            state.streak = (state.streak || 1) + 1;
+          } else if (diffDays > 1) {
+            state.streak = 1;
+          }
+          state.lastActiveDate = todayStr;
+          saveState();
+        }
+      } catch (e) {
+        console.warn('Gagal memuat state lokal:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Gagal menyimpan state lokal:', e);
+      }
+      updateTopGamificationBar();
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const bg = type === 'error'
+        ? 'bg-rose-600 border-rose-800 text-white'
+        : 'bg-blush-600 border-blush-800 text-white';
+      el.className = `${bg} border-b-4 rounded-2xl px-4 py-3 shadow-lg font-display font-extrabold text-xs flex items-center gap-2.5 pop-in pointer-events-auto`;
+      el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-sparkles'}"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function updateTopGamificationBar() {
+      const totalNodes = 11;
+      const doneNodes = state.completedNodes.length;
+      const nodePct = (doneNodes / totalNodes) * 70;
+      const quizPct = (state.quizBestScore / 100) * 30;
+      const overallPct = Math.min(100, Math.round(nodePct + quizPct));
+
+      const streakEl = document.getElementById('streak-count');
+      if (streakEl) streakEl.textContent = state.streak;
+
+      const unlockedBadges = BADGES_LIST.filter(b => b.condition(state)).length;
+      const badgeTopEl = document.getElementById('badge-count-top');
+      if (badgeTopEl) badgeTopEl.textContent = `${unlockedBadges}/${BADGES_LIST.length}`;
+
+      const pctEl = document.getElementById('overall-percent');
+      const barEl = document.getElementById('overall-progress-bar');
+      const rankEl = document.getElementById('rank-label');
+      if (pctEl) pctEl.textContent = `${overallPct}%`;
+      if (barEl) barEl.style.width = `${overallPct}%`;
+
+      if (rankEl) {
+        let rank = "Mubtadi'ah";
+        if (state.xp >= 220) rank = "Faqihah Syafi'iyah";
+        else if (state.xp >= 120) rank = 'Mutafaqqihah';
+        else if (state.xp >= 40) rank = "Muta'allimah";
+        rankEl.textContent = `Level: ${rank} (${state.xp} XP)`;
+      }
+    }
+
+    // =========================================================================
+    // 6. NAVIGASI TAB
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.desk-nav-btn').forEach(btn => {
+        btn.className = 'desk-nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl font-display font-extrabold text-sm transition text-gray-600 hover:bg-blush-50 border-2 border-transparent';
+      });
+      const activeDesk = document.getElementById(`desk-nav-${tabName}`);
+      if (activeDesk) {
+        activeDesk.className = 'desk-nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl font-display font-extrabold text-sm transition bg-blush-100 text-blush-700 border-2 border-blush-300';
+      }
+
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        btn.className = 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-gray-400 transition';
+      });
+      const activeMob = document.getElementById(`mob-nav-${tabName}`);
+      if (activeMob) {
+        activeMob.className = 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl bg-blush-100 text-blush-600 transition';
+      }
+
+      if (tabName === 'kitab') renderKitabList();
+      if (tabName === 'siklus') renderRiwayatSiklus();
+      if (tabName === 'kuis') {
+        renderBadgesGrid();
+        renderQuizArena();
+        renderCertificateSection();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCertificateShortcut() {
+      switchTab('kuis');
+      setTimeout(() => {
+        const certEl = document.getElementById('certificate-section');
+        if (certEl) certEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+
+    // =========================================================================
+    // 7. CIRCULAR CYCLE WHEEL AESTHETIC DI BERANDA
+    // =========================================================================
+    function formatDateKey(year, monthZero, day) {
+      const m = String(monthZero + 1).padStart(2, '0');
+      const d = String(day).padStart(2, '0');
+      return `${year}-${m}-${d}`;
+    }
+
+    function changeHomeCalendarMonth(delta) {
+      homeCalDate = new Date(homeCalDate.getFullYear(), homeCalDate.getMonth() + delta, 1);
+      renderHomeCalendar();
+    }
+
+    function toggleHomeDayMark(dateKey) {
+      const order = [null, 'haid', 'suci', 'istihadhah', 'nifas'];
+      const cur = state.calendarMarks[dateKey] || null;
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      if (next) {
+        state.calendarMarks[dateKey] = next;
+        state.xp += 5;
+        showToast(`Tanggal ditandai: ${next.toUpperCase()} (+5 XP)`);
+      } else {
+        delete state.calendarMarks[dateKey];
+        showToast('Tanda tanggal dibersihkan.');
+      }
+      saveState();
+      renderHomeCalendar();
+    }
+
+    function renderHomeCalendar() {
+      const container = document.getElementById('home-circular-wheel-container');
+      const labelEl = document.getElementById('home-cal-month-label');
+      const predBox = document.getElementById('home-cycle-prediction-box');
+      if (!container || !labelEl) return;
+
+      const year = homeCalDate.getFullYear();
+      const month = homeCalDate.getMonth();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      labelEl.textContent = `${monthNames[month]} ${year}`;
+
+      const today = new Date();
+      const isCurrentMonth = today.getFullYear() === year && today.getMonth() === month;
+      const todayDay = today.getDate();
+
+      let haidCount = 0;
+      let lastHaidDay = null;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const k = formatDateKey(year, month, d);
+        const m = state.calendarMarks[k];
+        if (m === 'haid') {
+          haidCount++;
+          lastHaidDay = d;
+        }
+      }
+
+      const cx = 180;
+      const cy = 180;
+      const outerR = 144;
+      let nodesSvg = '';
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const angle = ((d - 1) / daysInMonth) * 2 * Math.PI - Math.PI / 2;
+        const x = cx + outerR * Math.cos(angle);
+        const y = cy + outerR * Math.sin(angle);
+        const dateKey = formatDateKey(year, month, d);
+        const mark = state.calendarMarks[dateKey];
+        const isToday = isCurrentMonth && d === todayDay;
+
+        let fill = '#FFF0F5';
+        let stroke = '#FFC2D6';
+        let textFill = '#831F42';
+
+        if (mark === 'haid') {
+          fill = '#F45B8C';
+          stroke = '#BE2557';
+          textFill = '#FFFFFF';
+        } else if (mark === 'suci') {
+          fill = '#10B981';
+          stroke = '#047857';
+          textFill = '#FFFFFF';
+        } else if (mark === 'istihadhah') {
+          fill = '#F59E0B';
+          stroke = '#B45309';
+          textFill = '#FFFFFF';
+        } else if (mark === 'nifas') {
+          fill = '#F57C42';
+          stroke = '#C24D17';
+          textFill = '#FFFFFF';
+        }
+
+        const ring = isToday
+          ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16.5" fill="none" stroke="#BE2557" stroke-width="2" stroke-dasharray="3 2"/>`
+          : '';
+
+        nodesSvg += `
+          <g class="cursor-pointer" onclick="toggleHomeDayMark('${dateKey}')">
+            ${ring}
+            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+            <text x="${x.toFixed(1)}" y="${(y + 3.8).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${textFill}">${d}</text>
+          </g>
+        `;
+      }
+
+      const centerTitle = haidCount > 0 ? `${haidCount} Hari Haid` : 'Belum Ditandai';
+      const centerSub = haidCount > 15
+        ? 'Melebihi 15 hr (Cek Istihadhah)'
+        : (haidCount > 0 ? 'Batas maks haid: 15 hari' : 'Ketuk angka di cincin');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 360 360" class="w-full h-full select-none" aria-label="Circular Cycle Wheel">
+          <defs>
+            <radialGradient id="wheelCenterGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFDFB"/>
+              <stop offset="75%" stop-color="#FFF0F5"/>
+              <stop offset="100%" stop-color="#FFE0EB"/>
+            </radialGradient>
+          </defs>
+
+          <circle cx="${cx}" cy="${cy}" r="${outerR}" fill="none" stroke="#FFE0EB" stroke-width="14"/>
+          <circle cx="${cx}" cy="${cy}" r="108" fill="none" stroke="#D1FAE5" stroke-width="6" stroke-dasharray="6 5"/>
+
+          <circle cx="${cx}" cy="${cy}" r="94" fill="url(#wheelCenterGrad)" stroke="#FFC2D6" stroke-width="2.5"/>
+          <circle cx="${cx}" cy="${cy - 34}" r="14" fill="#FFE0EB"/>
+          <path d="M180 137 C180 137 173 145 173 150 C173 153.8 176.2 157 180 157 C183.8 157 187 153.8 187 150 C187 145 180 137 180 137 Z" fill="#F45B8C"/>
+
+          <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#BE2557">STATUS SIKLUS</text>
+          <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="16" font-weight="900" fill="#3B232C">${centerTitle}</text>
+          <text x="${cx}" y="${cy + 36}" text-anchor="middle" font-size="10" font-weight="700" fill="#6B4252">${centerSub}</text>
+          <text x="${cx}" y="${cy + 55}" text-anchor="middle" font-size="9" font-weight="800" fill="#059669">Suci Minimal: 15 Hari</text>
+
+          ${nodesSvg}
+        </svg>
+      `;
+
+      if (predBox) {
+        if (lastHaidDay) {
+          const baseDate = new Date(year, month, lastHaidDay);
+          const minSuciEnd = new Date(baseDate);
+          minSuciEnd.setDate(minSuciEnd.getDate() + 15);
+          const nextCycleEst = new Date(baseDate);
+          nextCycleEst.setDate(nextCycleEst.getDate() + 23);
+
+          const fmt = (dt) => dt.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+          predBox.innerHTML = `
+            <div class="flex items-start gap-2.5">
+              <i class="fa-solid fa-bell text-blush-500 mt-0.5"></i>
+              <div>
+                <div class="font-display font-extrabold text-blush-900">Pengingat Prediksi Haid Berikutnya</div>
+                <p class="text-[11px] text-gray-600 mt-0.5">
+                  Batas akhir masa suci minimal 15 hari (<em>aqalluth thuhri</em>): <strong>${fmt(minSuciEnd)}</strong> • Perkiraan siklus haid berikutnya (±23 hari suci): <strong>${fmt(nextCycleEst)}</strong>.
+                </p>
+              </div>
+            </div>
+          `;
+        } else {
+          predBox.innerHTML = `
+            <div class="flex items-start gap-2.5">
+              <i class="fa-solid fa-bell text-blush-500 mt-0.5"></i>
+              <div>
+                <div class="font-display font-extrabold text-blush-900">Pengingat Prediksi Haid Berikutnya</div>
+                <p class="text-[11px] text-gray-600 mt-0.5">
+                  Ketuk tanggal mulai haid pada lingkaran di atas untuk memunculkan hitung otomatis batas masa suci 15 hari & estimasi siklus berikutnya.
+                </p>
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. RENDER PETA BELAJAR & MODAL STEP + BEDAH PASAL DUOLINGO
+    // =========================================================================
+    function renderInteractivePasalBox(pasalObj, boxId) {
+      if (!pasalObj || !pasalObj.tokens) return '';
+      const firstTok = pasalObj.tokens[0];
+      const tokensHtml = pasalObj.tokens.map((tok, idx) => `
+        <span id="${boxId}-tok-${idx}"
+          onclick="selectPasalToken('${boxId}', ${idx})"
+          class="pasal-token ${idx === 0 ? 'pasal-token-active' : ''}">
+          ${tok.ar}
+        </span>
+      `).join(' ');
+
+      return `
+        <div class="bg-cream-100 rounded-2xl p-4 border-2 border-blush-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-display font-extrabold text-blush-700">
+            <span><i class="fa-solid fa-hand-pointer mr-1 text-blush-500"></i> Bedah Pasal Kitab (Ketuk Frasa Arab)</span>
+            <span class="bg-white px-2.5 py-0.5 rounded-full border border-blush-200 text-blush-600">${pasalObj.source}</span>
+          </div>
+          <div class="arabic-text text-xl sm:text-2xl text-blush-950 bg-white p-3.5 rounded-xl border border-blush-100 text-right leading-loose">
+            ${tokensHtml}
+          </div>
+          <div id="${boxId}-detail" class="bg-white/95 rounded-xl p-3 border border-blush-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span class="font-display font-black text-blush-800 text-xs sm:text-sm">${firstTok.arti}</span>
+              <span class="text-[11px] italic font-semibold text-blush-500">${firstTok.latin}</span>
+            </div>
+            <p class="text-[11px] text-gray-600 leading-relaxed">${firstTok.note}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLearningPath() {
+      const container = document.getElementById('learning-path-container');
+      if (!container) return;
+
+      const allNodes = LEARNING_UNITS.flatMap(u => u.nodes);
+
+      container.innerHTML = LEARNING_UNITS.map(unit => {
+        const headerBg = unit.theme === 'pink'
+          ? 'from-blush-100 to-blush-50 border-blush-300 text-blush-900'
+          : unit.theme === 'peach'
+            ? 'from-peach-100 to-cream-100 border-peach-300 text-peach-900'
+            : 'from-mint-100 to-emerald-50 border-mint-300 text-emerald-950';
+
+        const nodeClass = unit.theme === 'pink'
+          ? 'path-node-pink'
+          : unit.theme === 'peach'
+            ? 'path-node-peach'
+            : 'path-node-mint';
+
+        const nodesHtml = unit.nodes.map((node, idx) => {
+          const globalIdx = allNodes.findIndex(n => n.id === node.id);
+          const isCompleted = state.completedNodes.includes(node.id);
+          const isUnlocked = globalIdx === 0 || state.completedNodes.includes(allNodes[globalIdx - 1].id);
+          const offsetClass = idx % 2 === 0 ? '-translate-x-4 sm:-translate-x-8' : 'translate-x-4 sm:translate-x-8';
+
+          return `
+            <div class="flex flex-col items-center ${offsetClass}">
+              <button onclick="openLessonModal('${node.id}')"
+                class="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center text-white font-display font-black transition ${isUnlocked ? nodeClass : 'path-node-locked'}"
+                title="${node.title}">
+                <i class="fa-solid ${isCompleted ? 'fa-check text-xl sm:text-2xl' : (isUnlocked ? 'fa-book-open text-lg sm:text-xl' : 'fa-lock text-lg')}"></i>
+                <span class="text-[10px] mt-0.5">+${node.xp} XP</span>
+              </button>
+              <div class="mt-2 bg-white px-3.5 py-2 rounded-2xl border-2 ${isCompleted ? 'border-emerald-300' : 'border-blush-200'} shadow-sm text-center max-w-[230px]">
+                <div class="font-display font-extrabold text-xs text-blush-950 leading-snug">${node.title}</div>
+                <div class="text-[10px] font-bold ${isCompleted ? 'text-emerald-600' : 'text-blush-500'} mt-0.5">
+                  ${isCompleted ? 'Selesai Dipelajari ✓' : (isUnlocked ? 'Siap Dipelajari' : 'Ketuk untuk Pratinjau')}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-5">
+            <div class="bg-gradient-to-r ${headerBg} rounded-3xl p-4 sm:p-5 border-2 flex items-center gap-4 shadow-sm">
+              <div class="shrink-0">${unit.iconSvg}</div>
+              <div>
+                <h3 class="font-display font-black text-base sm:text-lg">${unit.unitTitle}</h3>
+                <p class="text-xs text-gray-600 mt-0.5">${unit.unitSubtitle}</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-6 py-2">
+              ${nodesHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.selectPasalToken = function (boxId, tokenIdx) {
+      if (!activeLessonNode) return;
+      let pasalObj = null;
+      if (boxId === 'pasal-header') {
+        pasalObj = activeLessonNode.pasalHeader;
+      } else {
+        const step = activeLessonNode.steps[activeLessonStepIdx];
+        pasalObj = step ? step.pasal : null;
+      }
+      if (!pasalObj || !pasalObj.tokens[tokenIdx]) return;
+
+      pasalObj.tokens.forEach((_, idx) => {
+        const el = document.getElementById(`${boxId}-tok-${idx}`);
+        if (el) el.classList.toggle('pasal-token-active', idx === tokenIdx);
+      });
+
+      const tok = pasalObj.tokens[tokenIdx];
+      const detailEl = document.getElementById(`${boxId}-detail`);
+      if (detailEl) {
+        detailEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="font-display font-black text-blush-800 text-xs sm:text-sm">${tok.arti}</span>
+            <span class="text-[11px] italic font-semibold text-blush-500">${tok.latin}</span>
+          </div>
+          <p class="text-[11px] text-gray-600 leading-relaxed">${tok.note}</p>
+        `;
+      }
+    };
+
+    function openLessonModal(nodeId) {
+      const allNodes = LEARNING_UNITS.flatMap(u => u.nodes);
+      const node = allNodes.find(n => n.id === nodeId);
+      if (!node) return;
+
+      activeLessonNode = node;
+      activeLessonStepIdx = 0;
+      document.getElementById('lesson-modal').classList.remove('hidden');
+      renderLessonStep();
+    }
+
+    function closeLessonModal() {
+      document.getElementById('lesson-modal').classList.add('hidden');
+      activeLessonNode = null;
+    }
+
+    function renderLessonStep() {
+      if (!activeLessonNode) return;
+      const steps = activeLessonNode.steps;
+      const step = steps[activeLessonStepIdx];
+      const total = steps.length;
+
+      document.getElementById('modal-step-bar').style.width = `${Math.round(((activeLessonStepIdx + 1) / total) * 100)}%`;
+      document.getElementById('modal-step-counter').textContent = `${activeLessonStepIdx + 1} / ${total}`;
+
+      const prevBtn = document.getElementById('btn-prev-step');
+      const nextBtn = document.getElementById('btn-next-step');
+      prevBtn.disabled = activeLessonStepIdx === 0;
+      nextBtn.innerHTML = activeLessonStepIdx === total - 1
+        ? `<span>Selesai (+${activeLessonNode.xp} XP)</span><i class="fa-solid fa-check"></i>`
+        : `<span>Lanjut</span><i class="fa-solid fa-arrow-right"></i>`;
+
+      const headerBox = activeLessonStepIdx === 0 && activeLessonNode.pasalHeader
+        ? renderInteractivePasalBox(activeLessonNode.pasalHeader, 'pasal-header')
+        : '';
+
+      const stepPasalBox = step.pasal
+        ? renderInteractivePasalBox(step.pasal, 'pasal-step')
+        : '';
+
+      const highlightBox = step.highlight
+        ? `<div class="bg-amber-50 border-l-4 border-amber-400 p-3.5 rounded-r-2xl text-xs text-amber-950 font-medium leading-relaxed"><i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>${step.highlight}</div>`
+        : '';
+
+      document.getElementById('modal-step-body').innerHTML = `
+        <div class="space-y-4 pop-in">
+          <span class="inline-block bg-blush-100 text-blush-700 font-display font-extrabold text-[11px] px-3 py-1 rounded-full">
+            ${step.tag}
+          </span>
+          <h3 class="font-display font-black text-lg sm:text-xl text-blush-950">${step.heading}</h3>
+          ${headerBox}
+          ${stepPasalBox}
+          <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2">
+            ${step.content}
+          </div>
+          ${step.diagramHtml || ''}
+          ${highlightBox}
+        </div>
+      `;
+    }
+
+    function prevLessonStep() {
+      if (activeLessonStepIdx > 0) {
+        activeLessonStepIdx--;
+        renderLessonStep();
+      }
+    }
+
+    function nextLessonStep() {
+      if (!activeLessonNode) return;
+      if (activeLessonStepIdx < activeLessonNode.steps.length - 1) {
+        activeLessonStepIdx++;
+        renderLessonStep();
+      } else {
+        if (!state.completedNodes.includes(activeLessonNode.id)) {
+          state.completedNodes.push(activeLessonNode.id);
+          state.xp += activeLessonNode.xp;
+          showToast(`Level "${activeLessonNode.title}" tuntas! +${activeLessonNode.xp} XP`);
+        } else {
+          showToast('Materi selesai diulang! Terus istiqomah belajar.');
+        }
+        saveState();
+        renderLearningPath();
+        renderBadgesGrid();
+        renderCertificateSection();
+        closeLessonModal();
+      }
+    }
+
+    // =========================================================================
+    // 9. RENDER PUSTAKA KITAB, KALKULATOR SIKLUS, LENCANA, & KUIS
+    // =========================================================================
+    function renderKitabList(filter = 'all') {
+      const container = document.getElementById('kitab-list-container');
+      if (!container) return;
+
+      const items = filter === 'all'
+        ? KITAB_DATA
+        : KITAB_DATA.filter(k => k.kitab === filter);
+
+      container.innerHTML = items.map(item => `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-blush-200 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="bg-blush-100 text-blush-700 font-display font-extrabold text-xs px-3 py-1 rounded-full">
+              <i class="fa-solid fa-book-open mr-1"></i> ${item.kitab}
+            </span>
+            <span class="text-xs font-bold text-gray-500">${item.bab}</span>
+          </div>
+          <p class="arabic-text text-xl sm:text-2xl text-blush-950 bg-cream-100 p-4 rounded-2xl border border-cream-300">
+            ${item.arabic}
+          </p>
+          <p class="text-xs sm:text-sm text-gray-700 italic leading-relaxed">
+            <strong>Artinya:</strong> “${item.translation}”
+          </p>
+          <div class="text-xs text-blush-800 bg-blush-50 px-3.5 py-2.5 rounded-xl border border-blush-200">
+            <strong>Intisari Fiqih:</strong> ${item.summary}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterKitab(filterName) {
+      document.querySelectorAll('.kitab-filter-btn').forEach(btn => {
+        btn.className = 'kitab-filter-btn px-3.5 py-2 rounded-2xl font-display font-extrabold text-xs bg-white text-blush-700 border-2 border-blush-200';
+      });
+      const mapId = filterName === 'all' ? 'filter-kitab-all' : (filterName === 'Safinatun Najah' ? 'filter-kitab-safinah' : 'filter-kitab-fathul');
+      const activeBtn = document.getElementById(mapId);
+      if (activeBtn) {
+        activeBtn.className = 'kitab-filter-btn px-3.5 py-2 rounded-2xl font-display font-extrabold text-xs bg-blush-500 text-white shadow-sm';
+      }
+      renderKitabList(filterName);
+    }
+
+    function toggleCalcFields() {
+      const cond = document.getElementById('calc-condition').value;
+      const suciField = document.getElementById('calc-suci-field');
+      if (suciField) {
+        suciField.classList.toggle('hidden', cond === 'nifas');
+      }
+    }
+
+    function analyzeCycleCalculation() {
+      const cond = document.getElementById('calc-condition').value;
+      const startDateStr = document.getElementById('calc-start-date').value;
+      const hours = parseFloat(document.getElementById('calc-duration-hours').value) || 0;
+      const cleanDays = parseFloat(document.getElementById('calc-clean-days').value) || 0;
+      const resBox = document.getElementById('calc-result-box');
+
+      if (!startDateStr || hours <= 0) {
+        showToast('Mohon isi tanggal mulai dan durasi jam keluar darah.', 'error');
+        return;
+      }
+
+      let statusTitle = '';
+      let statusDesc = '';
+      let wajibBersuci = '';
+      let boxStyle = 'bg-blush-50 border-blush-300 text-blush-950';
+      let markType = 'haid';
+
+      if (cond === 'nifas') {
+        const days = (hours / 24).toFixed(1);
+        if (hours <= 1440) {
+          statusTitle = `Hukum Darah: NIFAS (${days} Hari)`;
+          statusDesc = 'Masih berada dalam rentang masa nifas Madzhab Syafi’i (minimal sekejap, umumnya 40 hari, maksimal 60 hari / 1.440 jam). Haram shalat & puasa (puasa wajib di-qadha, shalat tidak).';
+          wajibBersuci = 'Mandi wajib dengan niat mengangkat hadats besar nifas setelah darah berhenti.';
+          boxStyle = 'bg-peach-100 border-peach-300 text-peach-950';
+          markType = 'nifas';
+        } else {
+          statusTitle = `Hukum Darah: 60 Hari NIFAS + Selebihnya ISTIHADHAH`;
+          statusDesc = 'Darah telah melampaui batas maksimal nifas 60 hari (1.440 jam). Hari ke-61 dan seterusnya dihukumi istihadhah sehingga wajib mandi nifas lalu kembali melaksanakan shalat & puasa.';
+          wajibBersuci = 'Mandi wajib nifas di akhir hari ke-60, kemudian bersuci (bersihkan, pasang pembalut, wudhu) setiap masuk waktu shalat.';
+          boxStyle = 'bg-mint-100 border-mint-300 text-emerald-950';
+          markType = 'istihadhah';
+        }
+      } else {
+        const days = (hours / 24).toFixed(1);
+        if (cleanDays < 15) {
+          statusTitle = 'Hukum Darah: BUKAN HAID BARU (Belum Genap 15 Hari Suci)';
+          statusDesc = `Jeda suci baru ${cleanDays} hari, sedangkan minimal masa suci pemisah dua haid (aqalluth thuhri) dalam Safinatun Najah adalah 15 hari 15 malam.`;
+          wajibBersuci = 'Tetap wajib shalat dan puasa dengan tata cara bersuci mustahadhah (membersihkan, memakai pembalut, dan wudhu tiap masuk waktu shalat).';
+          boxStyle = 'bg-mint-100 border-mint-300 text-emerald-950';
+          markType = 'istihadhah';
+        } else if (hours < 24) {
+          statusTitle = `Hukum Darah: ISTIHADHAH (Kurang dari 24 Jam)`;
+          statusDesc = `Durasi keluar darah (${hours} jam) belum mencapai batas minimal haid sehari semalam (24 jam) menurut Safinatun Najah.`;
+          wajibBersuci = 'Tetap wajib shalat dan puasa (shalat yang sempat ditinggalkan wajib di-qadha). Bersuci dengan membersihkan darah dan berwudhu setiap waktu shalat.';
+          boxStyle = 'bg-mint-100 border-mint-300 text-emerald-950';
+          markType = 'istihadhah';
+        } else if (hours <= 360) {
+          statusTitle = `Hukum Darah: HAID SAH (${days} Hari / ${hours} Jam)`;
+          statusDesc = 'Memenuhi syarat durasi haid Madzhab Syafi’i (minimal 24 jam hingga maksimal 15 hari / 360 jam) serta jeda suci minimal 15 hari.';
+          wajibBersuci = 'Haram shalat, puasa, menyentuh mushaf, & masuk masjid. Setelah darah berhenti, wajib mandi besar mengangkat hadats haid.';
+          boxStyle = 'bg-blush-100 border-blush-300 text-blush-950';
+          markType = 'haid';
+        } else {
+          statusTitle = `Hukum Darah: HAID + ISTIHADHAH (Melebihi 15 Hari)`;
+          statusDesc = `Total durasi (${days} hari) melewati batas maksimal haid 15 hari (360 jam). Kelebihan harinya dihukumi istihadhah.`;
+          wajibBersuci = 'Wajib mandi besar setelah masa haid berakhir, lalu kembali shalat dan puasa dengan wudhu tiap masuk waktu shalat.';
+          boxStyle = 'bg-amber-50 border-amber-300 text-amber-950';
+          markType = 'istihadhah';
+        }
+      }
+
+      const totalDaysToMark = Math.min(15, Math.max(1, Math.ceil(hours / 24)));
+      const baseDt = new Date(startDateStr + 'T00:00:00');
+      for (let i = 0; i < totalDaysToMark; i++) {
+        const d = new Date(baseDt);
+        d.setDate(d.getDate() + i);
+        const key = formatDateKey(d.getFullYear(), d.getMonth(), d.getDate());
+        state.calendarMarks[key] = markType;
+      }
+
+      state.cycleHistory.unshift({
+        date: startDateStr,
+        status: statusTitle,
+        hours
+      });
+      if (state.cycleHistory.length > 10) state.cycleHistory.pop();
+      state.xp += 15;
+      saveState();
+
+      resBox.className = `rounded-2xl p-4 sm:p-5 border-2 space-y-2 ${boxStyle} pop-in`;
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        <div class="font-display font-black text-sm sm:text-base">${statusTitle}</div>
+        <p class="text-xs leading-relaxed">${statusDesc}</p>
+        <div class="text-xs font-semibold pt-1 border-t border-black/10">
+          <strong>Cara Bersuci:</strong> ${wajibBersuci}
+        </div>
+      `;
+
+      renderHomeCalendar();
+      renderRiwayatSiklus();
+      renderBadgesGrid();
+      showToast('Analisis siklus tersimpan ke kalender! +15 XP');
+    }
+
+    function renderRiwayatSiklus() {
+      const container = document.getElementById('cycle-history-list');
+      if (!container) return;
+      if (!state.cycleHistory.length) {
+        container.innerHTML = `<p class="text-xs text-gray-500 italic">Belum ada riwayat perhitungan siklus.</p>`;
+        return;
+      }
+      container.innerHTML = state.cycleHistory.map(item => `
+        <div class="bg-blush-50/60 rounded-2xl p-3 border border-blush-200 flex items-center justify-between gap-3 text-xs">
+          <div>
+            <div class="font-display font-extrabold text-blush-900">${item.status}</div>
+            <div class="text-[11px] text-gray-500">Mulai: ${item.date} • Durasi: ${item.hours} jam</div>
+          </div>
+          <span class="bg-white text-blush-600 font-display font-extrabold text-[10px] px-2.5 py-1 rounded-full border border-blush-200">Tersimpan</span>
+        </div>
+      `).join('');
+    }
+
+    function clearCycleHistory() {
+      state.cycleHistory = [];
+      saveState();
+      renderRiwayatSiklus();
+      showToast('Riwayat siklus dibersihkan.');
+    }
+
+    function renderBadgesGrid() {
+      const grid = document.getElementById('badges-grid');
+      const pill = document.getElementById('badge-summary-pill');
+      if (!grid) return;
+
+      let unlockedCount = 0;
+      grid.innerHTML = BADGES_LIST.map(b => {
+        const unlocked = b.condition(state);
+        if (unlocked) unlockedCount++;
+        return `
+          <div class="rounded-2xl p-3.5 border-2 text-center transition ${unlocked ? b.color : 'bg-gray-50 border-gray-200 text-gray-400 opacity-65'}">
+            <div class="w-11 h-11 rounded-2xl bg-white/90 flex items-center justify-center mx-auto mb-2 shadow-sm">
+              <i class="fa-solid ${unlocked ? b.icon : 'fa-lock'} text-lg"></i>
+            </div>
+            <div class="font-display font-extrabold text-xs leading-tight">${b.name}</div>
+            <p class="text-[10px] mt-1 leading-snug opacity-90">${b.desc}</p>
+          </div>
+        `;
+      }).join('');
+
+      if (pill) pill.textContent = `${unlockedCount} / ${BADGES_LIST.length} Terbuka`;
+    }
+
+    function renderQuizArena() {
+      const arena = document.getElementById('quiz-arena');
+      if (!arena) return;
+
+      const questionsHtml = QUIZ_QUESTIONS.map((item, qIdx) => {
+        const selected = state.quizAnswers[qIdx];
+        const optsHtml = item.options.map((opt, oIdx) => {
+          let btnStyle = 'bg-blush-50/50 border-blush-200 text-gray-800 hover:bg-blush-100';
+          if (selected !== undefined) {
+            if (oIdx === item.answer) {
+              btnStyle = 'bg-emerald-100 border-emerald-400 text-emerald-950 font-bold';
+            } else if (oIdx === selected && selected !== item.answer) {
+              btnStyle = 'bg-rose-100 border-rose-400 text-rose-950';
+            }
+          }
+          return `
+            <button onclick="answerQuizQuestion(${qIdx}, ${oIdx})"
+              class="w-full text-left p-3 rounded-2xl border-2 text-xs transition ${btnStyle}">
+              <span class="font-display font-black mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+            </button>
+          `;
+        }).join('');
+
+        const expHtml = selected !== undefined
+          ? `<div class="mt-2.5 bg-cream-100 border border-cream-300 rounded-xl p-3 text-[11px] text-gray-700 leading-relaxed">
+               <strong>Pembahasan Fiqih:</strong> ${item.explanation}
+             </div>`
+          : '';
+
+        return `
+          <div class="p-4 rounded-2xl border-2 border-blush-100 bg-white space-y-2.5">
+            <div class="font-display font-extrabold text-xs sm:text-sm text-blush-950">
+              <span class="text-blush-500 mr-1">Soal ${qIdx + 1}.</span> ${item.q}
+            </div>
+            <div class="space-y-2">${optsHtml}</div>
+            ${expHtml}
+          </div>
+        `;
+      }).join('');
+
+      arena.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b-2 border-blush-100">
+            <div>
+              <h2 class="font-display font-black text-lg sm:text-xl text-blush-900">Evaluasi Studi Kasus Fiqih Darah Wanita</h2>
+              <p class="text-xs text-gray-500">Raih skor minimal <strong>80%</strong> untuk memenuhi syarat kelulusan Mini-Sertifikat Fiqiher.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="bg-blush-100 text-blush-800 font-display font-extrabold text-xs px-3 py-1.5 rounded-full">
+                Skor Terbaik: ${state.quizBestScore}%
+              </span>
+              <button onclick="resetQuizAnswers()" class="text-xs font-display font-extrabold text-blush-600 hover:underline px-2">Ulangi</button>
+            </div>
+          </div>
+          <div class="space-y-4">${questionsHtml}</div>
+        </div>
+      `;
+    }
+
+    function answerQuizQuestion(qIdx, oIdx) {
+      if (state.quizAnswers[qIdx] !== undefined) return;
+      state.quizAnswers[qIdx] = oIdx;
+
+      const isCorrect = QUIZ_QUESTIONS[qIdx].answer === oIdx;
+      if (isCorrect) {
+        state.xp += 15;
+        showToast('Jawaban tepat! +15 XP');
+      } else {
+        showToast('Kurang tepat, baca pembahasan fiqihnya ya!', 'error');
+      }
+
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (state.quizAnswers[idx] === q.answer) correctCount++;
+      });
+      const scorePct = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+      if (scorePct > state.quizBestScore) {
+        state.quizBestScore = scorePct;
+      }
+
+      saveState();
+      renderBadgesGrid();
+      renderCertificateSection();
+      renderQuizArena();
+    }
+
+    function resetQuizAnswers() {
+      state.quizAnswers = {};
+      saveState();
+      renderQuizArena();
+      showToast('Kuis siap dikerjakan ulang.');
+    }
+
+    // =========================================================================
+    // 10. SERTIFIKAT KELULUSAN DIGITAL (MINI-SERTIFIKAT FIQIHER) & PNG EXPORT
+    // =========================================================================
+    function ensureCertCode() {
+      if (!state.certCode) {
+        const yr = new Date().getFullYear();
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        state.certCode = `FQH-${yr}-${rand}`;
+        saveState();
+      }
+      return state.certCode;
+    }
+
+    function toggleCertificateDemoMode(forceVal) {
+      if (typeof forceVal === 'boolean') {
+        state.certDemoMode = forceVal;
+      } else {
+        state.certDemoMode = !state.certDemoMode;
+      }
+      saveState();
+      renderCertificateSection();
+      showToast(state.certDemoMode
+        ? 'Mode Pratinjau Demo Sertifikat aktif (siap presentasi).'
+        : 'Mode Pratinjau Demo dimatikan (menampilkan progres asli).');
+    }
+
+    function updateCertificateFields() {
+      const nameInput = document.getElementById('cert-input-name');
+      const campusInput = document.getElementById('cert-input-campus');
+      if (nameInput) state.certName = nameInput.value;
+      if (campusInput) state.certCampus = campusInput.value;
+      saveState();
+      drawFiqiherCertificateCanvas();
+    }
+
+    function isCertificateEligible() {
+      const totalLevels = LEARNING_UNITS.flatMap(u => u.nodes).length;
+      const levelsDone = state.completedNodes.length >= totalLevels;
+      const quizPassed = state.quizBestScore >= 80;
+      return {
+        totalLevels,
+        doneCount: state.completedNodes.length,
+        levelsDone,
+        quizPassed,
+        unlocked: state.certDemoMode || (levelsDone && quizPassed)
+      };
+    }
+
+    function renderCertificateSection() {
+      const canvas = document.getElementById('fiqiher-cert-canvas');
+      if (!canvas) return;
+
+      ensureCertCode();
+      const nameInput = document.getElementById('cert-input-name');
+      const campusInput = document.getElementById('cert-input-campus');
+      if (nameInput && nameInput.value !== state.certName) nameInput.value = state.certName || '';
+      if (campusInput && campusInput.value !== state.certCampus) campusInput.value = state.certCampus || '';
+
+      const elig = isCertificateEligible();
+
+      const statusPill = document.getElementById('cert-status-pill');
+      const toggleBtn = document.getElementById('btn-cert-demo-toggle');
+      const toggleText = document.getElementById('cert-demo-toggle-text');
+
+      if (elig.levelsDone && elig.quizPassed) {
+        statusPill.textContent = 'Lulus & Terbuka Penuh ✓';
+        statusPill.className = 'bg-emerald-100 text-emerald-800 border border-emerald-300 font-display font-extrabold text-[10px] px-2.5 py-0.5 rounded-full';
+      } else if (state.certDemoMode) {
+        statusPill.textContent = 'Mode Pratinjau Demo';
+        statusPill.className = 'bg-amber-100 text-amber-800 border border-amber-300 font-display font-extrabold text-[10px] px-2.5 py-0.5 rounded-full';
+      } else {
+        statusPill.textContent = 'Terkunci (Lengkapi Syarat)';
+        statusPill.className = 'bg-rose-100 text-rose-800 border border-rose-300 font-display font-extrabold text-[10px] px-2.5 py-0.5 rounded-full';
+      }
+
+      if (toggleBtn && toggleText) {
+        if (state.certDemoMode) {
+          toggleBtn.className = 'self-start sm:self-center inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl border-2 font-display font-extrabold text-xs transition bg-amber-100 border-amber-400 text-amber-900';
+          toggleText.textContent = 'Mode Pratinjau Demo: AKTIF';
+        } else {
+          toggleBtn.className = 'self-start sm:self-center inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl border-2 font-display font-extrabold text-xs transition bg-white border-blush-200 text-blush-700 hover:bg-blush-50';
+          toggleText.textContent = 'Mode Pratinjau Demo: NONAKTIF';
+        }
+      }
+
+      const lvlVal = document.getElementById('cert-req-levels-val');
+      const lvlBox = document.getElementById('cert-req-levels');
+      const lvlIcon = document.getElementById('cert-req-levels-icon');
+      if (lvlVal && lvlBox && lvlIcon) {
+        lvlVal.textContent = `${elig.doneCount} / ${elig.totalLevels}`;
+        if (elig.levelsDone) {
+          lvlBox.className = 'bg-emerald-50/70 rounded-2xl p-3.5 border-2 border-emerald-300 flex items-center justify-between gap-3';
+          lvlIcon.className = 'w-8 h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0';
+          lvlIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+          lvlVal.className = 'font-display font-black text-xs px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300';
+        } else {
+          lvlBox.className = 'bg-white rounded-2xl p-3.5 border-2 border-blush-200 flex items-center justify-between gap-3';
+          lvlIcon.className = 'w-8 h-8 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center shrink-0';
+          lvlIcon.innerHTML = '<i class="fa-solid fa-map-pin"></i>';
+          lvlVal.className = 'font-display font-black text-xs px-2.5 py-1 rounded-xl bg-blush-50 text-blush-700 border border-blush-200';
+        }
+      }
+
+      const quizVal = document.getElementById('cert-req-quiz-val');
+      const quizBox = document.getElementById('cert-req-quiz');
+      const quizIcon = document.getElementById('cert-req-quiz-icon');
+      if (quizVal && quizBox && quizIcon) {
+        quizVal.textContent = `${state.quizBestScore}%`;
+        if (elig.quizPassed) {
+          quizBox.className = 'bg-emerald-50/70 rounded-2xl p-3.5 border-2 border-emerald-300 flex items-center justify-between gap-3';
+          quizIcon.className = 'w-8 h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0';
+          quizIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+          quizVal.className = 'font-display font-black text-xs px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300';
+        } else {
+          quizBox.className = 'bg-white rounded-2xl p-3.5 border-2 border-blush-200 flex items-center justify-between gap-3';
+          quizIcon.className = 'w-8 h-8 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center shrink-0';
+          quizIcon.innerHTML = '<i class="fa-solid fa-star"></i>';
+          quizVal.className = 'font-display font-black text-xs px-2.5 py-1 rounded-xl bg-blush-50 text-blush-700 border border-blush-200';
+        }
+      }
+
+      const overlay = document.getElementById('cert-lock-overlay');
+      if (overlay) {
+        overlay.classList.toggle('hidden', elig.unlocked);
+      }
+
+      drawFiqiherCertificateCanvas();
+    }
+
+    function drawIslamicCornerOrnament(ctx, x, y, rotDeg) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((rotDeg * Math.PI) / 180);
+
+      ctx.strokeStyle = '#D97706';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 74);
+      ctx.lineTo(0, 14);
+      ctx.quadraticCurveTo(0, 0, 14, 0);
+      ctx.lineTo(74, 0);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#F45B8C';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(10, 56);
+      ctx.lineTo(10, 18);
+      ctx.quadraticCurveTo(10, 10, 18, 10);
+      ctx.lineTo(56, 10);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(22, 22);
+      ctx.fillStyle = '#F59E0B';
+      ctx.fillRect(-7, -7, 14, 14);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = '#F45B8C';
+      ctx.fillRect(-7, -7, 14, 14);
+      ctx.beginPath();
+      ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFDFB';
+      ctx.fill();
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function drawFiqiherCertificateCanvas() {
+      const canvas = document.getElementById('fiqiher-cert-canvas');
+      if (!canvas) return;
+
+      const W = 1400;
+      const H = 980;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      const elig = isCertificateEligible();
+      const displayName = (state.certName && state.certName.trim())
+        ? state.certName.trim()
+        : 'Siti Aisyah Rahmawati, S.Pd.';
+      const displayCampus = (state.certCampus && state.certCampus.trim())
+        ? state.certCampus.trim()
+        : 'Mahasiswa Pendidikan Agama Islam (PAI)';
+
+      const displayXP = elig.levelsDone ? state.xp : Math.max(state.xp, 255);
+      const displayScore = elig.quizPassed ? state.quizBestScore : Math.max(state.quizBestScore, 90);
+      const unlockedBadges = BADGES_LIST.filter(b => b.condition(state)).length;
+      const displayBadges = (elig.levelsDone && elig.quizPassed) ? unlockedBadges : Math.max(unlockedBadges, 6);
+      const code = ensureCertCode();
+      const dateStr = new Date().toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#FFF9F4');
+      bgGrad.addColorStop(0.5, '#FFF5F8');
+      bgGrad.addColorStop(1, '#FFFDFB');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.translate(W / 2, H / 2 + 15);
+      ctx.strokeStyle = 'rgba(244, 91, 140, 0.065)';
+      ctx.lineWidth = 3;
+      for (let r = 0; r < 6; r++) {
+        ctx.rotate(Math.PI / 6);
+        ctx.strokeRect(-165, -165, 330, 330);
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 235, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = '#FFC2D6';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(26, 26, W - 52, H - 52);
+
+      ctx.strokeStyle = '#D97706';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      ctx.strokeStyle = '#F45B8C';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([8, 6]);
+      ctx.strokeRect(52, 52, W - 104, H - 104);
+      ctx.setLineDash([]);
+
+      drawIslamicCornerOrnament(ctx, 64, 64, 0);
+      drawIslamicCornerOrnament(ctx, W - 64, 64, 90);
+      drawIslamicCornerOrnament(ctx, W - 64, H - 64, 180);
+      drawIslamicCornerOrnament(ctx, 64, H - 64, 270);
+
+      ctx.save();
+      const pillW = 350;
+      const pillH = 44;
+      const pillX = (W - pillW) / 2;
+      const pillY = 86;
+      ctx.fillStyle = '#FFE0EB';
+      ctx.beginPath();
+      ctx.roundRect(pillX, pillY, pillW, pillH, 22);
+      ctx.fill();
+      ctx.strokeStyle = '#F45B8C';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#BE2557';
+      ctx.font = '800 17px "Nunito", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✦  FIQIHER GAMIFIED LEARNING  ✦', W / 2, pillY + 28);
+      ctx.restore();
+
+      ctx.fillStyle = '#831F42';
+      ctx.font = '900 46px "Nunito", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SERTIFIKAT KELULUSAN DIGITAL', W / 2, 192);
+
+      ctx.fillStyle = '#B45309';
+      ctx.font = '700 19px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('MINI-SERTIFIKAT KOMPETENSI FIQIH DARAH WANITA MADZHAB SYAFI’I', W / 2, 228);
+
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 220, 248);
+      ctx.lineTo(W / 2 + 220, 248);
+      ctx.stroke();
+
+      ctx.fillStyle = '#573844';
+      ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Diberikan dengan penuh apresiasi kepada:', W / 2, 300);
+
+      ctx.fillStyle = '#BE2557';
+      ctx.font = '900 48px "Nunito", sans-serif';
+      ctx.fillText(displayName, W / 2, 366);
+
+      const nameMetrics = ctx.measureText(displayName);
+      const lineHalf = Math.min(460, Math.max(240, nameMetrics.width / 2 + 30));
+      ctx.strokeStyle = '#F45B8C';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - lineHalf, 384);
+      ctx.lineTo(W / 2 + lineHalf, 384);
+      ctx.stroke();
+
+      ctx.fillStyle = '#6B4252';
+      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(displayCampus, W / 2, 420);
+
+      ctx.fillStyle = '#3B232C';
+      ctx.font = '500 19px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Telah menuntaskan seluruh 11 level pembelajaran interaktif serta lulus evaluasi studi kasus', W / 2, 476);
+      ctx.fillText('Fiqih Haid, Nifas, dan Istihadhah menurut Madzhab Syafi’i berdasarkan rujukan kitab:', W / 2, 506);
+
+      ctx.fillStyle = '#9D214B';
+      ctx.font = '800 21px "Nunito", sans-serif';
+      ctx.fillText('“Safinatun Najah”  &  “Fathul Qarib Al-Mujib”', W / 2, 544);
+
+      const cardW = 270;
+      const cardH = 104;
+      const gap = 36;
+      const totalCardsW = cardW * 3 + gap * 2;
+      const startX = (W - totalCardsW) / 2;
+      const cardY = 584;
+
+      const stats = [
+        { label: 'TOTAL POIN ILMU', value: `${displayXP} XP`, accent: '#F45B8C', bg: '#FFF0F5', border: '#FFC2D6' },
+        { label: 'LENCANA TERBUKA', value: `${displayBadges} / 6 Lencana`, accent: '#D97706', bg: '#FFFBEB', border: '#FDE68A' },
+        { label: 'SKOR EVALUASI AKHIR', value: `${displayScore}% (Lulus)`, accent: '#059669', bg: '#ECFDF5', border: '#A7F3D0' }
+      ];
+
+      stats.forEach((st, idx) => {
+        const cx = startX + idx * (cardW + gap);
+        ctx.fillStyle = st.bg;
+        ctx.beginPath();
+        ctx.roundRect(cx, cardY, cardW, cardH, 18);
+        ctx.fill();
+        ctx.strokeStyle = st.border;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#6B4252';
+        ctx.font = '800 13px "Nunito", sans-serif';
+        ctx.fillText(st.label, cx + cardW / 2, cardY + 34);
+
+        ctx.fillStyle = st.accent;
+        ctx.font = '900 27px "Nunito", sans-serif';
+        ctx.fillText(st.value, cx + cardW / 2, cardY + 74);
+      });
+
+      const footerY = 768;
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#7C5665';
+      ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Tanggal Terbit:', 130, footerY + 24);
+      ctx.fillStyle = '#3B232C';
+      ctx.font = '800 18px "Nunito", sans-serif';
+      ctx.fillText(dateStr, 130, footerY + 50);
+
+      ctx.save();
+      ctx.translate(W / 2, footerY + 36);
+      ctx.beginPath();
+      ctx.arc(0, 0, 46, 0, Math.PI * 2);
+      const medalGrad = ctx.createLinearGradient(-35, -35, 35, 35);
+      medalGrad.addColorStop(0, '#FBBF24');
+      medalGrad.addColorStop(1, '#D97706');
+      ctx.fillStyle = medalGrad;
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#FFFDFB';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, 36, 0, Math.PI * 2);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#FEF3C7';
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 13px "Nunito", sans-serif';
+      ctx.fillText('FIQIHER', 0, -4);
+      ctx.font = '800 11px "Nunito", sans-serif';
+      ctx.fillText("SYAFI'I", 0, 12);
+      ctx.restore();
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#7C5665';
+      ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Kode Verifikasi Digital:', W - 130, footerY + 24);
+      ctx.fillStyle = '#BE2557';
+      ctx.font = '800 18px "Nunito", sans-serif';
+      ctx.fillText(code, W - 130, footerY + 50);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#9D7A87';
+      ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Media Pembelajaran Fiqih Wanita Berbasis Gamifikasi untuk Mahasiswa Pendidikan Agama Islam (PAI)', W / 2, 902);
+    }
+
+    function downloadCertificatePNG() {
+      const elig = isCertificateEligible();
+      if (!elig.unlocked) {
+        showToast('Sertifikat masih terkunci. Aktifkan Mode Pratinjau Demo atau selesaikan syaratnya!', 'error');
+        return;
+      }
+
+      drawFiqiherCertificateCanvas();
+      const canvas = document.getElementById('fiqiher-cert-canvas');
+      if (!canvas) return;
+
+      const rawName = (state.certName && state.certName.trim()) ? state.certName.trim() : 'Mahasiswa_PAI';
+      const safeName = rawName.replace(/[^a-zA-Z0-9_-]+/g, '_');
+
+      const link = document.createElement('a');
+      link.download = `Sertifikat_Fiqiher_${safeName}.png`;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast(`Sertifikat_Fiqiher_${safeName}.png berhasil diunduh!`);
+    }
+
+    // =========================================================================
+    // 11. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      loadState();
+      ensureCertCode();
+      updateTopGamificationBar();
+      renderHomeCalendar();
+      renderLearningPath();
+      renderKitabList();
+      renderRiwayatSiklus();
+      renderBadgesGrid();
+      renderQuizArena();
+      renderCertificateSection();
+
+      const now = new Date();
+      const startInput = document.getElementById('calc-start-date');
+      if (startInput && !startInput.value) {
+        startInput.value = formatDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+    };
+  </script>
+</body>
+</html>
