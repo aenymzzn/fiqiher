@@ -974,96 +974,68 @@
        1. IKON UTAMA & MASKOT EKSPRESIF "FIQI"
        ========================================================================= */
     const FIQI_IMAGE_SRC = 'mascot-fiqi.png';
+    const FIQIHER_LOGO_SRC = 'logo-fiqiher.png';
 
     function getFiqiMascotSVG(className = 'w-full h-full', pose = 'welcome') {
-      const mouthPath = pose === 'celebrate'
-        ? '<path d="M51.5 63.5 Q60 72.5 68.5 63.5 Z" fill="#e11d48" stroke="#881337" stroke-width="1.4" /><path d="M55 66.5 Q60 69.5 65 66.5" fill="none" stroke="#fda4af" stroke-width="1.6" stroke-linecap="round" />'
+      const mouthPath = pose === 'empathy'
+        ? 'M42 62 Q50 57 58 62'
+        : pose === 'celebrate'
+        ? 'M40 58 Q50 69 60 58 Z'
+        : 'M42 59 Q50 66 58 59';
+      const sparkle = pose === 'celebrate'
+        ? '<text x="74" y="24" font-size="12">✨</text><text x="16" y="26" font-size="10">🌸</text>'
         : pose === 'empathy'
-        ? '<path d="M54 67 Q60 62.5 66 67" fill="none" stroke="#9d174d" stroke-width="2.2" stroke-linecap="round" />'
-        : pose === 'reading'
-        ? '<path d="M56 65 Q60 67.5 64 65" fill="none" stroke="#9d174d" stroke-width="2" stroke-linecap="round" />'
-        : '<path d="M53 63.2 Q60 70 67 63.2" fill="none" stroke="#9d174d" stroke-width="2.3" stroke-linecap="round" />';
-
-      const eyeMarkup = pose === 'celebrate'
-        ? `
-          <path d="M47.5 55 Q52.5 49.5 57.5 55" fill="none" stroke="#3b1227" stroke-width="2.6" stroke-linecap="round" />
-          <path d="M62.5 55 Q67.5 49.5 72.5 55" fill="none" stroke="#3b1227" stroke-width="2.6" stroke-linecap="round" />
-        `
-        : pose === 'empathy'
-        ? `
-          <ellipse cx="52.5" cy="56" rx="3.2" ry="3.6" fill="#3b1227" />
-          <circle cx="53.6" cy="54.4" r="1.35" fill="#ffffff" />
-          <circle cx="51.4" cy="57.1" r="0.65" fill="#ffffff" />
-          <ellipse cx="67.5" cy="56" rx="3.2" ry="3.6" fill="#3b1227" />
-          <circle cx="68.6" cy="54.4" r="1.35" fill="#ffffff" />
-          <circle cx="66.4" cy="57.1" r="0.65" fill="#ffffff" />
-          <path d="M47 59.5 C47 59.5 45.2 62.2 47 63.2 C48.8 62.2 47 59.5 47 59.5 Z" fill="#7dd3fc" />
-        `
-        : `
-          <ellipse cx="52.5" cy="55" rx="3.2" ry="3.6" fill="#3b1227" />
-          <circle cx="53.6" cy="53.4" r="1.35" fill="#ffffff" />
-          <circle cx="51.4" cy="56.1" r="0.65" fill="#ffffff" />
-          <ellipse cx="67.5" cy="55" rx="3.2" ry="3.6" fill="#3b1227" />
-          <circle cx="68.6" cy="53.4" r="1.35" fill="#ffffff" />
-          <circle cx="66.4" cy="56.1" r="0.65" fill="#ffffff" />
-        `;
-
-      const browMarkup = pose === 'empathy'
-        ? `
-          <path d="M48 51 Q52.5 48.2 56.5 50.6" fill="none" stroke="#6b2142" stroke-width="1.7" stroke-linecap="round" />
-          <path d="M63.5 50.6 Q67.5 48.2 72 51" fill="none" stroke="#6b2142" stroke-width="1.7" stroke-linecap="round" />
-        `
-        : `
-          <path d="M48.5 49.5 Q52.5 47.6 56.5 49.5" fill="none" stroke="#6b2142" stroke-width="1.5" stroke-linecap="round" />
-          <path d="M63.5 49.5 Q67.5 47.6 71.5 49.5" fill="none" stroke="#6b2142" stroke-width="1.5" stroke-linecap="round" />
-        `;
-
+        ? '<text x="74" y="24" font-size="11">💗</text>'
+        : '<text x="74" y="24" font-size="10">🌸</text>';
       return `
-        <svg viewBox="0 0 120 120" class="${className}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fiqi — Teman Belajar Fiqiher">
+        <svg viewBox="0 0 100 100" class="${className}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maskot Fiqi">
           <defs>
             <linearGradient id="fiqiBg" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#ffe4f2" />
-              <stop offset="50%" stop-color="#fbcfe8" />
-              <stop offset="100%" stop-color="#f9a8d4" />
-            </linearGradient>
-            <linearGradient id="fiqiHijabMain" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="65%" stop-color="#fff5fa" />
-              <stop offset="100%" stop-color="#fce7f3" />
-            </linearGradient>
-            <linearGradient id="fiqiBookCover" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fde68a" />
-              <stop offset="52%" stop-color="#f59e0b" />
-              <stop offset="100%" stop-color="#d97706" />
+              <stop offset="100%" stop-color="#fef3c7" />
             </linearGradient>
           </defs>
-          <rect width="120" height="120" rx="28" fill="url(#fiqiBg)" />
-          <circle cx="60" cy="58" r="46" fill="#ffffff" opacity="0.28" />
-          <path d="M22 118 C25 85, 41 75, 60 75 C79 75, 95 85, 98 118 Z" fill="#fff1f7" stroke="#f472b6" stroke-width="1.3" />
-          <path d="M27 62 C27 29, 43 16, 60 16 C77 16, 93 29, 93 62 C97 81, 89 96, 77 101 L43 101 C31 96, 23 81, 27 62 Z" fill="url(#fiqiHijabMain)" stroke="#ec4899" stroke-width="1.8" />
-          <ellipse cx="60" cy="56" rx="17.8" ry="19.6" fill="#ffedd5" stroke="#fed7aa" stroke-width="0.8" />
-          ${browMarkup}
-          ${eyeMarkup}
-          <ellipse cx="46.8" cy="61" rx="4.2" ry="2.4" fill="#fb7185" opacity="0.45" />
-          <ellipse cx="73.2" cy="61" rx="4.2" ry="2.4" fill="#fb7185" opacity="0.45" />
-          ${mouthPath}
-          <path d="M77.5 67.5 L78.9 70.5 L82.2 71 L79.8 73.3 L80.4 76.5 L77.5 75 L74.6 76.5 L75.2 73.3 L72.8 71 L76.1 70.5 Z" fill="#fbbf24" stroke="#b45309" stroke-width="0.7" />
-          <path d="M34 79.5 L60 86 L86 79.5 L86 106 L60 112.5 L34 106 Z" fill="url(#fiqiBookCover)" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round" />
-          <path d="M37.8 82.8 L58.2 87.8 L58.2 107.6 L37.8 102.6 Z" fill="#fffdf7" />
-          <path d="M82.2 82.8 L61.8 87.8 L61.8 107.6 L82.2 102.6 Z" fill="#fef9ec" />
-          <line x1="60" y1="86" x2="60" y2="112.5" stroke="#92400e" stroke-width="1.6" />
+          <rect width="100" height="100" rx="22" fill="url(#fiqiBg)" />
+          <path d="M22 86 C22 64 34 52 50 52 C66 52 78 64 78 86 Z" fill="#f9a8d4" />
+          <circle cx="50" cy="48" r="24" fill="#fff7ed" stroke="#f3d5c0" stroke-width="1.5" />
+          <circle cx="50" cy="50" r="17" fill="#fde2cc" />
+          <circle cx="43" cy="48" r="2.6" fill="#3f2332" />
+          <circle cx="57" cy="48" r="2.6" fill="#3f2332" />
+          <circle cx="38" cy="54" r="3" fill="#fca5a5" opacity="0.55" />
+          <circle cx="62" cy="54" r="3" fill="#fca5a5" opacity="0.55" />
+          <path d="${mouthPath}" fill="${pose === 'celebrate' ? '#e11d48' : 'none'}" stroke="#9d174d" stroke-width="2" stroke-linecap="round" />
+          <circle cx="66" cy="34" r="4.5" fill="#f472b6" />
+          <circle cx="66" cy="34" r="1.8" fill="#fde047" />
+          ${sparkle}
         </svg>
       `;
     }
 
-    function getFiqiMascotMarkup(className = 'w-full h-full', pose = 'welcome', imgPosition = 'object-top') {
+    function getFiqiMascotMarkup(className = 'w-full h-full', pose = 'welcome', objPos = 'object-top') {
       const fallbackSvg = getFiqiMascotSVG(className, pose);
       return `
-        <div class="relative w-full h-full overflow-hidden">
+        <div class="relative w-full h-full overflow-hidden bg-pink-50 flex items-center justify-center">
           <img
             src="${FIQI_IMAGE_SRC}"
-            alt="Fiqi — Maskot Fiqiher"
-            class="w-full h-full object-cover ${imgPosition}"
+            alt="Maskot Fiqi"
+            class="w-full h-full object-cover ${objPos}"
+            onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';"
+          />
+          <div class="w-full h-full" style="display:none;">
+            ${fallbackSvg}
+          </div>
+        </div>
+      `;
+    }
+
+    function getFiqiherLogoMarkup(className = 'w-full h-full') {
+      const fallbackSvg = getFiqiMascotSVG(className, 'welcome');
+      return `
+        <div class="relative w-full h-full overflow-hidden bg-white flex items-center justify-center">
+          <img
+            src="${FIQIHER_LOGO_SRC}"
+            alt="Logo FiqiHer"
+            class="w-full h-full object-contain p-0.5"
             onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';"
           />
           <div class="w-full h-full" style="display:none;">
@@ -1074,11 +1046,19 @@
     }
 
     function injectBrandIcons() {
+      const logoMarkup = getFiqiherLogoMarkup('w-full h-full');
       const avatarMarkup = getFiqiMascotMarkup('w-full h-full', 'welcome', 'object-[50%_18%]');
       const heroMarkup = getFiqiMascotMarkup('w-full h-full', 'welcome', 'object-top');
       const lessonMarkup = getFiqiMascotMarkup('w-full h-full', 'reading', 'object-[50%_18%]');
 
-      ['mobile-brand-icon', 'sidebar-brand-icon', 'pwa-modal-mascot', 'usage-guide-mascot', 'cert-logo-slot'].forEach(id => {
+      // Logo FiqiHer (bulan sabit & tetesan pink) untuk Header Mobile, Sidebar Desktop & Sertifikat
+      ['mobile-brand-icon', 'sidebar-brand-icon', 'cert-logo-slot'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = logoMarkup;
+      });
+
+      // Maskot Fiqi tetap digunakan di modal panduan
+      ['pwa-modal-mascot', 'usage-guide-mascot'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = avatarMarkup;
       });
@@ -2858,7 +2838,9 @@
           short_name: 'Fiqiher',
           description: "Media Pembelajaran Fiqih Haid, Nifas, dan Istihadhah (Madzhab Syafi'i)",
           start_url: './',
+          scope: './',
           display: 'standalone',
+          orientation: 'portrait',
           background_color: '#fff6fb',
           theme_color: '#ec4899',
           icons: [
@@ -2874,10 +2856,48 @@
       } catch (e) {}
     })();
 
+    // Registrasi Service Worker dinamis agar browser menganggap Fiqiher sebagai PWA siap instal
+    (function registerInlineServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      try {
+        const swCode = `
+          self.addEventListener('install', (e) => { self.skipWaiting(); });
+          self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+          self.addEventListener('fetch', (e) => { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      } catch (e) {}
+    })();
+
     let deferredInstallPrompt = null;
-    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstallPrompt = e; });
-    function handleInstallClick() {
-      if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; return; }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('install-pwa-btn');
+      if (btn) btn.classList.add('ring-2', 'ring-pink-300', 'animate-pulse');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('install-pwa-btn');
+      if (btn) {
+        btn.classList.remove('ring-2', 'ring-pink-300', 'animate-pulse');
+        btn.innerHTML = '<span>✅</span><span class="hidden sm:inline">Terinstal</span>';
+      }
+      showToast('Alhamdulillah! Fiqiher berhasil terinstal di layar utama HP 🎉', 'success');
+    });
+
+    async function handleInstallClick() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+          showToast('Sedang menginstal Fiqiher ke HP...', 'success');
+        }
+        deferredInstallPrompt = null;
+        return;
+      }
       const modal = document.getElementById('pwa-guide-modal');
       modal.classList.remove('hidden'); modal.classList.add('flex');
     }
