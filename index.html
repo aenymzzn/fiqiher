@@ -10,6 +10,11 @@
   <meta name="description" content="Media Pembelajaran Fiqih Darah Wanita (Haid, Nifas, dan Istihadhah) Madzhab Syafi'i berbasis gamifikasi dan pelacak siklus interaktif untuk mahasiswa PAI." />
   <title>Fiqiher — Media Pembelajaran Fiqih Darah Wanita (Madzhab Syafi'i)</title>
 
+  <!-- Ikon Aplikasi saat diinstal di HP (Android / iOS) & Favicon -->
+  <link rel="icon" type="image/png" href="icon-fiqiher.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-fiqiher.png" />
+  <link rel="apple-touch-icon" href="icon-fiqiher.png" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -2844,6 +2849,31 @@
     /* =========================================================================
        10. PWA & INISIALISASI
        ========================================================================= */
+    // Registrasi Manifest PWA dinamis agar ikon Fiqiher (icon-fiqiher.png) muncul saat diinstal di HP
+    (function registerDynamicManifest() {
+      try {
+        const iconUrl = new URL('icon-fiqiher.png', window.location.href).href;
+        const manifest = {
+          name: 'Fiqiher — Fiqih Darah Wanita',
+          short_name: 'Fiqiher',
+          description: "Media Pembelajaran Fiqih Haid, Nifas, dan Istihadhah (Madzhab Syafi'i)",
+          start_url: './',
+          display: 'standalone',
+          background_color: '#fff6fb',
+          theme_color: '#ec4899',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
+
     let deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstallPrompt = e; });
     function handleInstallClick() {
